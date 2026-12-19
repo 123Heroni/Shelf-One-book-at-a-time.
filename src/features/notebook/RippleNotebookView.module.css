@@ -1,0 +1,444 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.controlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  gap: 4px;
+}
+
+.segBtn {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.segBtnActive {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.searchWrap {
+  flex: 1 1 220px;
+  max-width: 340px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.exportPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.exportOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.exportButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.checkLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.orderSelect {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--base);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.threadList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.threadCard {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.threadHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.threadBadges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.colorSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chapterBadge {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.threadActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.iconActionBtn {
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.iconActionBtn:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.iconDangerBtn:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.quoteBlock {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--base);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.contextBox {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--base);
+  border: 1px dashed var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.contextToggleBtn {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ripplesTimeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+
+.rippleRow {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--base);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rippleRowHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.rippleSourceTag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.rippleDate {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rippleBody {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.editArea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--text);
+  font: 14px / 1.5 var(--font-sans);
+  resize: vertical;
+}
+
+.editArea:focus {
+  border-color: var(--accent);
+}
+
+.inlineComposer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inlineActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.linksStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.linkPillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--base);
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.linkPillBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.thoughtsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.thoughtsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.connectionsBuilder {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.connectionCard {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.connectionRelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.connectionRelBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.emptyState {
+  padding: var(--space-8) var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px dashed var(--line);
+  text-align: center;
+  color: var(--muted);
+}
+
+.undoToast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--floating);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  box-shadow: var(--shadow-floating);
+}
+
+.printOnlyHeader {
+  display: none;
+}
+
+@media print {
+  .controlsRow,
+  .exportPanel,
+  .threadActions,
+  .iconActionBtn,
+  .contextToggleBtn,
+  .inlineComposer,
+  .connectionsBuilder,
+  .undoToast,
+  .thoughtsToggleBtn {
+    display: none !important;
+  }
+
+  .printOnlyHeader {
+    display: block;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #cccccc;
+  }
+
+  .threadCard,
+  .connectionCard,
+  .rippleRow,
+  .quoteBlock {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #cccccc !important;
+    break-inside: avoid;
+  }
+
+  .chapterBadge,
+  .rippleSourceTag,
+  .rippleDate,
+  .connectionRelBadge {
+    color: #333333 !important;
+  }
+}

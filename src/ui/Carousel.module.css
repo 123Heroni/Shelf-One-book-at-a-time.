@@ -1,0 +1,71 @@
+.section {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.navControls {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .navControls {
+    display: inline-flex;
+  }
+}
+
+.viewport {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 10px;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.bookTrack {
+  grid-auto-columns: calc((100% - var(--space-4)) / 2.35);
+}
+
+.factTrack {
+  grid-auto-columns: calc(100% - 28px);
+}
+
+@media (min-width: 768px) {
+  .bookTrack {
+    grid-auto-columns: calc((100% - var(--space-4) * 3) / 4.2);
+  }
+
+  .factTrack {
+    grid-auto-columns: calc((100% - var(--space-4)) / 2.15);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bookTrack {
+    grid-auto-columns: calc((100% - var(--space-4) * 5) / 5.6);
+  }
+
+  .factTrack {
+    grid-auto-columns: calc((100% - var(--space-4) * 2) / 3);
+  }
+}
+
+.item {
+  scroll-snap-align: start;
+  min-width: 0;
+}

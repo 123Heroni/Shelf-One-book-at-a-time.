@@ -1,0 +1,65 @@
+.iconBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+@media (max-width: 767px) {
+  .iconBtn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.secondary {
+  background: var(--button);
+  border-color: var(--button-line);
+  color: var(--text);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--panel-hover);
+  border-color: var(--muted);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--line-subtle);
+  color: var(--text);
+}
+
+.floating {
+  background: var(--floating);
+  border-color: var(--line);
+  color: var(--text);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.floating:hover:not(:disabled) {
+  background: var(--panel-hover);
+  border-color: var(--muted);
+}
+
+.iconBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

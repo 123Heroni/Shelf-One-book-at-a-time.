@@ -1,0 +1,182 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 9, 8, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 540px;
+  max-height: calc(100vh - 32px);
+  background:
+    radial-gradient(circle at 85% 12%, rgba(215, 238, 162, 0.14), transparent 52%),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-hero);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-card-hover);
+  overflow: hidden;
+}
+
+.topChrome {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  z-index: 2;
+}
+
+.progressBars {
+  display: grid;
+  gap: 6px;
+}
+
+.progressTrack {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--muted);
+  transition: width 200ms ease, background-color 200ms ease;
+}
+
+.progressFillActive {
+  background: var(--accent);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.periodTitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.slideBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  position: relative;
+}
+
+.tapZoneLeft,
+.tapZoneRight {
+  position: absolute;
+  top: 72px;
+  bottom: 92px;
+  width: 34%;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.tapZoneLeft {
+  left: 0;
+}
+
+.tapZoneRight {
+  right: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.metric {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.footerNote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.whyBox {
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--base);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+  z-index: 2;
+}
+
+.bottomBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  z-index: 2;
+}
+
+.navRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.navArrows {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.shareStatus {
+  margin: 0;
+  font-size: 12px;
+  color: var(--accent);
+}

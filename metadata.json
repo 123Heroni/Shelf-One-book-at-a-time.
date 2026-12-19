@@ -1,0 +1,6 @@
+{
+  "name": "Shelf",
+  "description": "Read more, scroll less. A privacy-first offline reading library, daily habit tracker, and public-domain discovery app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

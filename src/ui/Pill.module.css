@@ -1,0 +1,32 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.neutral {
+  background: var(--button);
+  border: 1px solid var(--button-line);
+  color: var(--text);
+}
+
+.accent {
+  background: var(--accent-dim);
+  border: 1px solid rgba(215, 238, 162, 0.35);
+  color: var(--accent);
+}
+
+.overlay {
+  background: rgba(16, 17, 16, 0.8);
+  border: 1px solid rgba(241, 241, 233, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f1f1e9;
+}

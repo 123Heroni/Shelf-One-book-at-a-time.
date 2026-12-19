@@ -1,0 +1,106 @@
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #1c1e1a;
+  border-radius: var(--radius-control);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(241, 241, 233, 0.06) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 16px) / 2.4);
+  gap: var(--space-4);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-auto-columns: calc((100% - var(--space-4) * 3) / 4.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-auto-columns: calc((100% - var(--space-4) * 5) / 5.5);
+  }
+}
+
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.coverBox {
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-card);
+}
+
+.lineTitle {
+  height: 15px;
+  width: 85%;
+  border-radius: 6px;
+}
+
+.lineSub {
+  height: 13px;
+  width: 60%;
+  border-radius: 6px;
+}
+
+.factGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .factGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.factCard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.factImg {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.factBody {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}

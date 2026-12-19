@@ -1,0 +1,1982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: https://standardebooks.org https://upload.wikimedia.org; connect-src https://en.wikipedia.org https://en.wiktionary.org https://standardebooks.org; media-src blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shelf: read more, scroll less</title>
+<style>
+:root{color-scheme:dark;--base:#101110;--panel:#151614;--line:#2b2d28;--text:#f1f1e9;--muted:#aaa99f;--accent:#d7eea2;--on-accent:#181e0e;--button:#1b1d18;--button-line:#34372e;--toast:#22261c;--toast-line:#566344;--quote:#778759;--cell:#45483e;--reading-size:20px;--reading-font:Georgia,serif;--reading-line:1.68;--reading-width:710px;font:16px system-ui,sans-serif}
+.reading-mode.theme-sepia{color-scheme:light;--base:#efe5cd;--panel:#f8efd9;--line:#dccca8;--text:#3b2f1e;--muted:#7a6a50;--accent:#8a5a14;--on-accent:#fff8ea;--button:#f2e7cc;--button-line:#cdb98e;--toast:#f2e7cc;--toast-line:#cdb98e;--quote:#b39a6a;--cell:#cdb98e}
+.reading-mode.theme-light{color-scheme:light;--base:#f3f3ef;--panel:#ffffff;--line:#deded5;--text:#1d1e1a;--muted:#66675e;--accent:#4f6b1d;--on-accent:#ffffff;--button:#f0f0ea;--button-line:#cfd0c5;--toast:#f0f4e6;--toast-line:#a9b98a;--quote:#a9b98a;--cell:#cfd0c5}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text)}button,input,select{font:inherit}button,select,.button{cursor:pointer;color:var(--text);background:var(--button);border:1px solid var(--button-line);padding:10px 15px;border-radius:9px;text-decoration:none;display:inline-block}button:hover,select:hover,.button:hover{border-color:var(--accent)}button:disabled{opacity:.35;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:650}.bar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1190px)/2));gap:16px}.brand{border:0;background:none;padding:0;font:32px Georgia,serif;display:flex;align-items:center;gap:11px}.brand-mark{display:flex;gap:3px;border-bottom:2px solid var(--accent);height:25px;align-items:end;padding-bottom:3px}.brand-mark i{display:block;width:4px;height:15px;background:var(--accent);border-radius:1px}.brand-mark i:last-child{transform:rotate(-14deg);margin-left:2px;height:17px}.bar-right{display:flex;gap:20px;align-items:center}.offline{font-size:13px;color:var(--muted);white-space:nowrap}.offline:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px}
+main{max-width:1238px;margin:auto;padding:43px 24px 30px}.hero{min-height:285px;position:relative;overflow:hidden;border:1px solid #34382b;border-radius:20px;padding:42px 46px;background:radial-gradient(ellipse at 92% 100%,#303723 0%,transparent 60%),#191b16;display:flex;align-items:center}.hero-copy{position:relative;z-index:1}.hero h1{font:clamp(3rem,7vw,5.3rem)/.95 Georgia,serif;letter-spacing:-.055em;margin:0 0 18px}.hero p{color:#c3c5b7;margin:0 0 25px;max-width:390px;line-height:1.55}.art{position:absolute;right:7%;bottom:17%;width:280px;height:175px;display:flex;align-items:flex-end;justify-content:center;gap:8px;border-bottom:2px solid #829061;transform:rotate(-8deg);pointer-events:none}.art i{width:45px;height:155px;display:block;border:1px solid #859364;border-radius:5px 5px 1px 1px;background:repeating-linear-gradient(180deg,transparent 0px,transparent 10px,#9ba67c44 11px,#9ba67c44 12px,transparent 13px,transparent 21px),linear-gradient(90deg,#68774a,#303823);box-shadow:inset 5px 0 #b5c78022,8px 5px 24px #0005}.art i:nth-child(2){height:138px;width:36px;background-color:#b2ba82;filter:brightness(1.35)}.art i:nth-child(3){height:169px;width:58px;filter:brightness(.8)}.art i:nth-child(4){height:142px;transform-origin:bottom left;transform:rotate(16deg);filter:brightness(1.55)}
+.library-head{margin:38px 0 17px;display:flex;gap:13px;align-items:center;flex-wrap:wrap}.library-head h2{margin:0 auto 0 0;font:30px Georgia,serif}.search{min-width:0;width:220px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:#171815;color:var(--text)}.drop{min-height:210px;display:grid;place-content:center;text-align:center;border:1px dashed #3f4435;border-radius:15px;background:#141613;padding:25px}.drop strong{font-weight:600}.drop p,.detail,.footer{color:var(--muted);font-size:14px}.drop button{margin:auto}.drop-mark{color:var(--accent);font-size:27px;margin-bottom:10px}.drag{outline:3px dashed var(--accent);outline-offset:-7px}.footer{margin-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:16px}.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px;min-width:0}.card-open{display:block;width:100%;text-align:left;border:0;padding:0;background:none}.tile{height:143px;background:#252c20;border-radius:8px;display:grid;grid-template:100%/100%;place-items:center;color:var(--accent);font:29px Georgia,serif;overflow:hidden}.tile img{width:100%;height:100%;object-fit:contain}.card-title{display:block;margin:11px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-meta{display:flex;align-items:center;justify-content:space-between;gap:6px}.remove{border:0;background:none;padding:4px 6px;font-size:21px;color:var(--muted)}.notice{margin:12px 0;color:var(--accent);font-size:14px}.notice:empty{display:none}
+#reader{padding-top:23px}.reader-top,.reader-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.reader-top h1{flex:1;min-width:180px;margin:0;font:25px Georgia,serif;overflow-wrap:anywhere}.reader-nav{justify-content:center;margin:14px 0}.reader-nav select{min-width:100px;max-width:min(410px,85vw);flex:1}.paper{min-height:55vh;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(16px,4vw,44px);overflow:auto}.reading{max-width:var(--reading-width);margin:auto;font-size:var(--reading-size);line-height:var(--reading-line);font-family:var(--reading-font);overflow-wrap:anywhere}.reading img,.preview-image{display:block;max-width:100%;max-height:72vh;margin:15px auto;object-fit:contain}.theme-dark .reading:not(.comic) img{background:#f4f3ec;border-radius:3px}.reading h1,.reading h2,.reading h3{line-height:1.22}.reading a{color:var(--accent)}.reading blockquote{margin-left:0;border-left:2px solid var(--quote);padding-left:18px}.reading code{font-size:.88em;background:var(--button);border-radius:4px;padding:1px 4px}.reading pre code{background:none;padding:0}.reading pre{background:var(--button);border-radius:8px;padding:14px;font-size:.85em}.reading>pre:only-child{background:none;padding:0;font-size:1em}.reading table{margin:15px 0;font-size:.9em}.reading.comic{max-width:none}.reading.comic img{max-height:calc(100vh - 88px);margin:0 auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}iframe{width:100%;height:72vh;border:0;background:white}video,audio{display:block;max-width:100%;margin:auto}table{border-collapse:collapse}td,th{padding:8px 12px;border:1px solid var(--cell);min-width:65px;text-align:left}dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:15px;max-width:min(440px,90vw);padding:25px}dialog::backdrop{background:#000a}dialog form{display:flex;gap:9px;justify-content:flex-end}[hidden]{display:none!important}
+@media(max-width:720px){main{padding-top:23px}.hero{padding:30px 24px}.art{right:-55px;opacity:.25;transform:rotate(-8deg) scale(.85)}.bar{height:66px}.bar-right{gap:10px}.offline{display:none}.search{flex:1}.grid{grid-template-columns:repeat(auto-fill,minmax(143px,1fr))}}
+.continue{min-height:250px;display:flex;align-items:center;gap:30px;padding:30px 40px;border:1px solid #34382b;border-radius:20px;background:radial-gradient(ellipse at 2% 100%,#303723,transparent 70%),#191b16}
+.continue-cover{width:110px;height:161px;flex:none;display:grid;place-items:center;border:1px solid #566344;border-radius:7px;background:#252c20;color:var(--accent);font:24px Georgia,serif;overflow:hidden;grid-template:100%/100%}
+.continue-cover img{width:100%;height:100%;object-fit:contain}.continue-copy{min-width:0}.continue h2{margin:0 0 9px;font:clamp(1.65rem,4vw,2.8rem)/1.1 Georgia,serif;overflow-wrap:anywhere}.continue p{margin:0 0 10px;color:var(--muted)}.continue progress{display:block;width:min(100%,260px);margin:0 0 14px;accent-color:var(--accent)}
+#bookmark-tools{position:sticky;top:0;z-index:1;background:var(--base);padding:7px 0;border-radius:0 0 10px 10px}.bookmark-status{position:fixed;right:20px;bottom:20px;z-index:2;color:var(--accent);background:var(--toast);border:1px solid var(--toast-line);border-radius:9px;margin:0;padding:10px 14px;font-size:14px;pointer-events:none}.bookmark-status:empty{display:none}.bookmark-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.bookmark-head h2{margin:0;font:25px Georgia,serif}.bookmark-list{display:grid;gap:9px;margin-top:15px;max-height:55vh;overflow:auto}.bookmark-row{display:flex;align-items:center;gap:6px}.bookmark-jump{flex:1;text-align:left;min-width:0;overflow-wrap:anywhere}.bookmark-jump small{display:block;color:var(--muted);margin-top:4px}
+.settings{display:grid;gap:14px;margin-top:20px}.settings label,.setting-row{display:flex;justify-content:space-between;align-items:center;gap:15px}.settings select{min-width:150px}.size-control{display:flex;align-items:center;gap:8px}.size-control output{min-width:44px;text-align:center}
+.progress-label{color:var(--muted);font-size:14px;min-width:42px;text-align:right}#storage:not(:empty):before{content:' · '}
+.tabs{display:flex;gap:4px;background:#171815;border:1px solid var(--line);border-radius:999px;padding:4px}.tabs button{border:0;background:none;border-radius:999px;padding:8px 16px;color:var(--muted);font-weight:600}.tabs button[aria-current=page]{background:var(--accent);color:var(--on-accent)}
+.streak-pill{font-weight:700;font-size:15px;white-space:nowrap}.streak-pill:empty{display:none}
+.view{max-width:1238px;margin:auto;padding:34px 24px 30px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--accent);margin:0 0 10px;font-weight:700}
+.today-hero{min-height:300px;gap:30px;justify-content:space-between}.today-hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem)}.today-hero .hero-copy p:not(.eyebrow){margin-bottom:18px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.week{display:flex;gap:8px;margin:0 0 22px}.day{width:34px;text-align:center;font-size:11px;color:var(--muted)}.day i{display:block;width:26px;height:26px;margin:0 auto 5px;border-radius:50%;border:2px solid #3a3f30;display:grid;place-items:center;font-style:normal;font-size:13px}.day.done i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.day.today i{border-color:var(--accent)}
+.ring-wrap{position:relative;z-index:1;flex:none;width:190px;height:190px;display:grid;place-items:center}.ring-wrap svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring-label{text-align:center}.ring-label strong{display:block;font:44px/1 Georgia,serif}.ring-label span{color:var(--muted);font-size:13px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:38px 0 14px}.section-head h2{margin:0;font:28px Georgia,serif}
+.snap-row,.book-row{display:grid;grid-auto-flow:column;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}.snap-row{grid-auto-columns:min(330px,82vw)}.book-row{grid-auto-columns:158px}.snap-row>*,.book-row>*{scroll-snap-align:start}
+.fact{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;min-height:330px}.fact-img{height:150px;background:#252c20 center/cover no-repeat;display:grid;place-items:center;font-size:44px}.fact-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}.fact-year{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.badge{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:#262c1d;color:var(--accent)}.fact p{margin:0;line-height:1.5}.fact .more{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}.fact .more a,.fact .more button{font-size:14px;padding:8px 12px}
+.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:30px}.card-block{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:26px}.card-block h3{margin:0;font:clamp(1.7rem,3.4vw,2.4rem)/1.1 Georgia,serif}.card-block p{line-height:1.55}.reveal{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0}.reveal[hidden]{display:none}.row-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.wow{background:radial-gradient(ellipse at 100% 0%,#2c3320,transparent 60%),var(--panel)}
+.quiz-options{display:grid;gap:9px;margin:16px 0}.quiz-options button{text-align:left;font-weight:600}.quiz-options .right{background:#2f4a1d;border-color:var(--accent)}.quiz-options .wrong{background:#4a2420;border-color:#b5574c}.quiz-text{font-size:18px;line-height:1.5}
+.bank{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.bank h3{font-size:24px}.bank p{margin:6px 0 0;color:var(--muted)}
+.book{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%;text-align:left;background:none;border:0;padding:0}.book .cover{display:block;aspect-ratio:2/3;border-radius:9px;background:#252c20;overflow:hidden;box-shadow:0 8px 22px #0006;transition:transform .15s}.book:hover .cover{transform:translateY(-3px)}.book img{width:100%;height:100%;object-fit:cover;display:block}.book strong{display:block;margin-top:9px;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.book small{display:block;color:var(--muted);margin-top:3px;font-size:13px}.book .owned{color:var(--accent)}
+.discover-head{padding:10px 0 6px;max-width:700px}.discover-head h1{font:clamp(2.4rem,6vw,4.4rem)/1 Georgia,serif;letter-spacing:-.04em;margin:0 0 14px}.discover-head p{color:#c3c5b7;line-height:1.55}.big-search{width:100%;max-width:520px;padding:14px 18px;font-size:17px;border-radius:12px;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 4px}.chips button{border-radius:999px;padding:8px 14px;font-size:14px}.chips button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.shelf-sub{color:var(--muted);margin:-8px 0 14px;font-size:14px}.result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px}
+.book-sheet{max-width:min(620px,94vw);padding:0;overflow:hidden}.sheet-inner{display:flex;gap:24px;padding:26px}.sheet-cover{width:150px;flex:none;aspect-ratio:2/3;border-radius:9px;overflow:hidden;background:#252c20}.sheet-cover img{width:100%;height:100%;object-fit:cover}.book-sheet h2{font:28px/1.1 Georgia,serif;margin:0 0 6px}.book-sheet .hook{font-size:17px;line-height:1.5}.sheet-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sheet-note{font-size:13px;color:var(--muted);margin:14px 0 0}.sheet-status{color:var(--accent);font-size:14px;min-height:1.2em;margin:10px 0 0}
+.goal-options{display:grid;gap:9px;margin-top:16px}.goal-options button{display:flex;justify-content:space-between;gap:20px;text-align:left}.goal-options button[aria-pressed=true]{border-color:var(--accent);background:#262c1d}
+.cards-dialog{max-width:min(480px,94vw);text-align:center}.flash{min-height:220px;border:1px solid var(--line);border-radius:16px;padding:26px;margin:18px 0;display:grid;place-content:center;gap:12px;background:var(--base)}.flash h3{margin:0;font:34px/1.1 Georgia,serif}.flash p{margin:0;line-height:1.5}.flash small{color:var(--muted)}
+.define-pop{position:fixed;z-index:5;width:min(340px,90vw);background:var(--panel);border:1px solid var(--toast-line);border-radius:14px;padding:16px;box-shadow:0 14px 40px #0008;font:15px/1.5 system-ui,sans-serif;color:var(--text)}.define-pop h4{margin:0 0 4px;font:22px Georgia,serif}.define-pop ol{margin:8px 0;padding-left:20px}.define-pop em{color:var(--muted)}.define-pop .row-actions{margin-top:10px}.define-pop button{padding:7px 12px;font-size:14px}
+.celebrate{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:6;margin:0;background:var(--accent);color:var(--on-accent);font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 10px 30px #0007;animation:pop .45s ease-out}.celebrate:empty{display:none}@keyframes pop{from{transform:translate(-50%,-20px) scale(.8);opacity:0}}
+.link-button{border:0;background:none;color:var(--accent);padding:4px}.footer a{color:var(--accent)}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.today-hero{flex-direction:column;align-items:flex-start}.ring-wrap{width:150px;height:150px;position:absolute;right:18px;top:18px}.ring-label strong{font-size:32px}.today-hero .hero-copy{padding-right:120px}}
+@media(max-width:720px){.bar{flex-wrap:wrap;height:auto;padding:12px 16px;row-gap:10px}.tabs{order:3;width:100%;justify-content:space-between}.tabs button{flex:1}.view{padding:20px 16px}.today-hero .hero-copy{padding-right:0;padding-top:120px}.ring-wrap{left:20px;right:auto;top:16px;width:120px;height:120px}.ring-label strong{font-size:30px}.ring-label span{display:block;font-size:10.5px;max-width:78px;margin:2px auto 0;line-height:1.2}.sheet-inner{flex-direction:column}.sheet-cover{width:120px}.card-block{padding:20px}}
+@media(max-width:540px){.continue{gap:16px;padding:20px 16px}.continue-cover{width:72px;height:107px}.continue p{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="bar">
+<button class="brand" id="home" aria-label="Shelf home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Shelf</button>
+<nav class="tabs" aria-label="Sections"><button data-view="today" aria-current="page">Today</button><button data-view="discover">Discover</button><button data-view="library">Library</button></nav>
+<div class="bar-right"><span class="streak-pill" id="streak-pill" title="Reading streak"></span><button class="primary import">+ Add</button></div>
+</header>
+<input type="file" id="picker" multiple hidden>
+<main id="today" class="view">
+<section class="hero today-hero">
+<div class="hero-copy"><p class="eyebrow" id="greeting">Hello</p><h1 id="today-headline">Your brain snack is ready.</h1><p id="today-sub">A few minutes of reading a day beats an hour of scrolling.</p>
+<div class="week" id="week" aria-label="This week"></div>
+<div class="hero-actions"><button class="primary" id="today-read">Start reading</button><button id="goal-button">Daily goal: 10 min</button></div></div>
+<div class="ring-wrap" id="ring" aria-live="polite"></div>
+</section>
+<section class="continue" id="continue" aria-labelledby="continue-label" hidden></section>
+<div class="section-head"><h2>On this day in history</h2><span class="detail" id="facts-source"></span></div>
+<div class="snap-row" id="facts" aria-label="History facts"></div>
+<div class="duo">
+<section class="card-block wow" id="wow" aria-label="Expression of the day"></section>
+<section class="card-block quiz" id="quiz" aria-label="Guess the year"></section>
+</div>
+<section class="card-block bank" id="bank" aria-label="Word bank"></section>
+<div class="section-head"><h2 id="picks-title">Picked for you</h2><button class="link-button" data-go="discover">See all</button></div>
+<div class="book-row" id="picks"></div>
+</main>
+<main id="discover" class="view" hidden>
+<section class="discover-head"><p class="eyebrow">Free forever · Public domain</p><h1>Find your next obsession.</h1><p>Hand-picked classics, history and true stories. One tap and they are yours to read offline.</p><input class="search big-search" id="discover-search" type="search" placeholder="Search titles, authors, vibes" aria-label="Search free books"></section>
+<div class="chips" id="chips"></div>
+<div id="shelves"></div>
+<footer class="footer"><span>Books from <a href="https://standardebooks.org" target="_blank" rel="noopener">Standard Ebooks</a>, carefully edited public-domain classics. Want more? Try <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a> or <a href="https://www.africanstorybook.org" target="_blank" rel="noopener">African Storybook</a>, then drag the file into Shelf.</span></footer>
+</main>
+<main id="library" class="view" hidden>
+<div class="library-head"><h2>Library</h2><input class="search" id="search" type="search" placeholder="Search files" aria-label="Search files"><select id="filter" aria-label="Filter file type"><option value="">All files</option><option>Books</option><option>Documents</option><option>Images</option><option>Media</option><option>Other</option></select></div>
+<div id="notice" class="notice" role="status"></div>
+<div id="list"></div>
+<footer class="footer"><span><span id="count"></span><span id="storage"></span></span><span>EPUB · CBZ · PDF · Office · Markdown · Text · Images · Audio · Video · ZIP</span></footer>
+</main>
+<main id="reader" hidden>
+<div class="reader-top"><button id="back">← Back</button><h1 id="title"></h1><button id="smaller" aria-label="Decrease text size" hidden>A−</button><button id="larger" aria-label="Increase text size" hidden>A+</button><button id="display-open" class="display-open" aria-label="Display settings">Aa</button><a class="button" id="download">Save a copy</a></div>
+<div class="reader-nav" id="navigation" hidden><button id="prev">Previous</button><select id="section" aria-label="Section"></select><button id="next">Next</button><span class="progress-label" id="progress-label" aria-label="Progress through the book"></span></div>
+<div class="reader-nav" id="bookmark-tools" hidden><button id="back-sticky">← Back</button><button id="bookmark-add">Bookmark this spot</button><button id="bookmark-open">Bookmarks</button><button class="display-open" aria-label="Display settings">Aa</button></div>
+<p id="bookmark-status" class="bookmark-status" role="status"></p>
+<div id="paper" class="paper" tabindex="0"></div>
+</main>
+<dialog id="bookmark-dialog" aria-labelledby="bookmark-heading">
+<div class="bookmark-head"><h2 id="bookmark-heading">Bookmarks</h2><button id="bookmark-close">Close</button></div>
+<div class="bookmark-list" id="bookmark-list"></div>
+</dialog>
+<dialog id="display-dialog" aria-labelledby="display-heading">
+<div class="bookmark-head"><h2 id="display-heading">Display</h2><button id="display-close">Close</button></div>
+<div class="settings">
+<label>Theme<select id="set-theme"><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="light">Light</option></select></label>
+<label>Font<select id="set-font"><option value="serif">Serif</option><option value="sans">Sans</option><option value="mono">Monospace</option></select></label>
+<div class="setting-row"><span>Text size</span><div class="size-control"><button id="set-smaller" aria-label="Decrease text size">A−</button><output id="set-size">20</output><button id="set-larger" aria-label="Increase text size">A+</button></div></div>
+<label>Line spacing<select id="set-spacing"><option value="compact">Compact</option><option value="normal">Normal</option><option value="relaxed">Relaxed</option></select></label>
+<label>Page width<select id="set-width"><option value="narrow">Narrow</option><option value="normal">Normal</option><option value="wide">Wide</option></select></label>
+</div>
+</dialog>
+<dialog id="book-dialog" class="book-sheet" aria-labelledby="sheet-title"></dialog>
+<dialog id="goal-dialog" aria-labelledby="goal-heading">
+<div class="bookmark-head"><h2 id="goal-heading">Daily goal</h2><button data-close>Close</button></div>
+<p class="detail">Pick what feels easy. Easy is what you keep doing.</p>
+<div class="goal-options" id="goal-options"></div>
+</dialog>
+<dialog id="cards-dialog" class="cards-dialog" aria-labelledby="cards-heading"></dialog>
+<div class="define-pop" id="define" role="dialog" aria-label="Word meaning" hidden></div>
+<p class="celebrate" id="celebrate" role="status"></p>
+<dialog id="removal"><p id="remove-message"></p><form method="dialog"><button value="cancel" autofocus>Cancel</button><button class="primary" value="remove">Remove</button></form></dialog>
+<script>
+'use strict';
+// Free books from Standard Ebooks (public domain, verified download links). Fields:
+// path, title, author, words, cover hash, shelf, hook, [download file name when it differs from the usual pattern]
+const CATALOG = [
+['edward-gibbon/the-history-of-the-decline-and-fall-of-the-roman-empire','The Decline and Fall of the Roman Empire','Edward Gibbon',1105395,'8c875c2c2ab72f9430bf640aa445fabcc248e9fd','history','How the biggest empire on earth slowly fell apart. The original long-form deep dive.'],
+['thucydides/history-of-the-peloponnesian-war/richard-crawley','History of the Peloponnesian War','Thucydides',204733,'2ba11f6d955e9abb177970a1b34aaab57d30417c','history','Athens vs Sparta, written by a general who fought in it. Power politics has not changed much.'],
+['herodotus/histories/g-c-macaulay','The Histories','Herodotus',287977,'ee019c231c6e8318c04c505978e3a828e5dcd0fb','history','Herodotus is called the Father of History. Wars, wonders and wild travel gossip from 2,400 years ago.'],
+['julius-caesar/commentaries-on-the-gallic-war/w-a-mcdevitte_w-s-bohn','The Gallic War','Julius Caesar',74999,'3df1749c8da70e33fc532599c4a392f5bd4d7ed8','history','Caesar wrote his own war story, in the third person. Peak main-character energy.','julius-caesar_commentaries-on-the-gallic-war_w-a-mcdevitte-w-s-bohn.epub'],
+['captain-charles-johnson/a-general-history-of-the-pirates','A General History of the Pirates','Captain Charles Johnson',124908,'3006029096a1a892a9c8fa3d5069683afbc8a1ad','history','Blackbeard, Anne Bonny and Mary Read. The 1724 book that shaped pirate stories for 300 years.'],
+['t-e-lawrence/seven-pillars-of-wisdom','Seven Pillars of Wisdom','T. E. Lawrence',252065,'59111f3110f6a4743f56ac1bc6975f15370927a7','history','The real "Lawrence of Arabia" tells the story of the Arab Revolt in his own words.'],
+['ernst-junger/the-storm-of-steel/basil-creighton','The Storm of Steel','Ernst Jünger',90311,'8fb005c62e9d2ae5826b505ac34d5fbb48ba2536','history','World War One from inside the German trenches. Raw, intense, unforgettable.'],
+['john-reed/ten-days-that-shook-the-world','Ten Days That Shook the World','John Reed',120875,'f94389dbd7f4830c3fc7ecc127f3303fd48f0306','history','An American journalist on the streets of Russia as the 1917 revolution happened. Live coverage, 1919 style.'],
+['walter-noble-burns/tombstone','Tombstone','Walter Noble Burns',109390,'4ba4daeac3853142c83685b798cc271f9eb2beab','history','Wyatt Earp, Doc Holliday and the O.K. Corral. The Wild West, minus the movie gloss.'],
+['alexander-hamilton_john-jay_james-madison/the-federalist-papers','The Federalist Papers','Hamilton, Jay and Madison',195329,'b8b6dd27b4af1963bc7ae4a27cbeb3729f0ab202','history','85 essays that argued a new country into existence. Yes, that Hamilton.','alexander-hamilton-john-jay-james-madison_the-federalist-papers.epub'],
+['ernest-shackleton/south','South','Ernest Shackleton',146648,'d1f838fa8e932161a760eb620eb6adae7e3ec979','history','His ship was crushed by Antarctic ice. Every one of his 28 men made it home. A true survival thriller.'],
+['charles-darwin/the-voyage-of-the-beagle','The Voyage of the Beagle','Charles Darwin',198529,'d1f63270d6816db58b6478806092fb4cbe1a1abc','history','Five years at sea that led to one of the biggest ideas in science. Darwin\'s travel diary.'],
+['benjamin-franklin/the-autobiography-of-benjamin-franklin','The Autobiography of Benjamin Franklin','Benjamin Franklin',64545,'a36fc28d81ed972ce40db12548db2cdd5e22e022','history','The original self-improvement blog: printer, inventor, diplomat, habit tracker.'],
+['olaudah-equiano/the-interesting-narrative-of-the-life-of-olaudah-equiano','The Interesting Narrative of the Life of Olaudah Equiano','Olaudah Equiano',80271,'654491e0cd86474d7d6a675dd5d3e1d0c16bab1c','africa','By his own account an Igbo boy kidnapped at about 11, he bought his freedom and wrote a 1789 bestseller that fuelled the fight against the slave trade.'],
+['frederick-douglass/narrative-of-the-life-of-frederick-douglass','Narrative of the Life of Frederick Douglass','Frederick Douglass',40415,'45952962df03279e6125f0687ad3b5cd4276c6ab','africa','He learned to read in secret, escaped slavery and became one of the greatest speakers of his century.'],
+['booker-t-washington/up-from-slavery','Up from Slavery','Booker T. Washington',76703,'5e9a9f45444da1a707ebb2b251be9f5c632783b2','africa','Born enslaved, he went on to build Tuskegee Institute from almost nothing.'],
+['linda-brent/incidents-in-the-life-of-a-slave-girl','Incidents in the Life of a Slave Girl','Harriet Jacobs',82986,'a99a25527ae6522086fe9360f646afd442ac8a5e','africa','She hid in a tiny attic space for seven years to escape. Written under the name Linda Brent.'],
+['w-e-b-du-bois/the-souls-of-black-folk','The Souls of Black Folk','W. E. B. Du Bois',69006,'1d861c3ea737fcd08c0656b76201c0cc9ef51c61','africa','The book that introduced "double consciousness". Still quoted everywhere, 120 years later.'],
+['mary-seacole/wonderful-adventures-of-mrs-seacole-in-many-lands','Wonderful Adventures of Mrs. Seacole in Many Lands','Mary Seacole',59078,'02e0198a9ee79264624f03ae124bae5d953d92b8','africa','A Jamaican nurse and businesswoman who went to the Crimean War on her own money. Funny, bold, ahead of her time.'],
+['marcus-aurelius/meditations/george-long','Meditations','Marcus Aurelius',45608,'463d624aab8bb716f04517f2a7e58ba99847d045','mind','A Roman emperor\'s private notes to himself on staying calm. The original journaling app.'],
+['seneca/moral-letters-to-lucilius/richard-m-gummere','Moral Letters to Lucilius','Seneca',213458,'fe38d1832736657dfcee9f4396214479ecaee971','mind','124 letters on time, money, friendship and fear. Bite-size wisdom you can read one a day.'],
+['sun-tzu/the-art-of-war/lionel-giles','The Art of War','Sun Tzu',24005,'6c4312d7c3f753293f5f01e55a1b42695dfaebb6','mind','2,500-year-old strategy that CEOs and coaches still quote. Readable in an evening.'],
+['niccolo-machiavelli/the-prince/w-k-marriott','The Prince','Niccolò Machiavelli',34990,'85768043af5e76df5f219a26fb139d5d11e5f6bd','mind','The book that made "Machiavellian" a word. A brutally honest manual on power.'],
+['epictetus/short-works/george-long','The Enchiridion and Other Works','Epictetus',16519,'ee8f2952d2be62559d57fb45ec93728b93da438c','mind','A former slave who became a famous teacher. His big idea: focus only on what you control.'],
+['confucius/analects/james-legge','The Analects','Confucius',28129,'a566734bf6b7763ee78c608845abbd217df79b10','mind','Short sayings that shaped East Asia for over 2,000 years. Perfect for five-minute reads.'],
+['charles-darwin/the-origin-of-species','The Origin of Species','Charles Darwin',199940,'61f7f2e25a49695c6188e01f35648bf0940fb2b6','mind','The 1859 book that changed how we understand life on earth.'],
+['arthur-conan-doyle/the-adventures-of-sherlock-holmes','The Adventures of Sherlock Holmes','Arthur Conan Doyle',104582,'a8e833d443c0db97e1e05312725bbf2a406f0df8','thrills','Twelve short cases. Each one is a perfect one-sitting read.'],
+['bram-stoker/dracula','Dracula','Bram Stoker',161102,'a02c17aca72aec342c861065c62cd25559a6d960','thrills','Told through diaries, letters and newspaper clippings. The found-footage horror of 1897.'],
+['mary-shelley/frankenstein','Frankenstein','Mary Shelley',77898,'a2a4d948cd6d7eaa6bd1ce223fe17e4380689b5a','thrills','Started when she was 18, during a ghost-story contest with friends. Arguably the first science fiction novel.'],
+['robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde','Strange Case of Dr Jekyll and Mr Hyde','Robert Louis Stevenson',25664,'272fad7d23f75883b253e3d7aaf868c79ae572af','thrills','One man, two selves. Short, dark and done in an afternoon.'],
+['h-g-wells/the-time-machine','The Time Machine','H. G. Wells',32429,'974914346ad9e79cf998605783ecd534716ce12c','thrills','The book that made the time machine a thing. Done in one evening.'],
+['h-g-wells/the-war-of-the-worlds','The War of the Worlds','H. G. Wells',60181,'12d577609d522c5326c06924c1540c00b7dd687d','thrills','Martians land in England. The blueprint for every alien invasion movie.'],
+['robert-louis-stevenson/treasure-island','Treasure Island','Robert Louis Stevenson',68365,'3f6e12af1fa3a3600bc39de850901e95f4064999','thrills','Treasure maps, a one-legged pirate and buried gold. The book that defined the pirate adventure.'],
+['alexandre-dumas/the-count-of-monte-cristo/chapman-and-hall','The Count of Monte Cristo','Alexandre Dumas',461521,'c819d1266b6f91c00f460389467ffdaa582d0ea6','thrills','Wrongly jailed, he escapes, gets rich and plans the ultimate revenge. The greatest glow-up story ever.'],
+['alexandre-dumas/the-three-musketeers/william-robson','The Three Musketeers','Alexandre Dumas',229639,'7c43675068b0f8837f9c79ae723ec9e70b482b13','thrills','"All for one, one for all." Sword fights, schemes and friendship.'],
+['jules-verne/journey-to-the-center-of-the-earth/f-a-malleson','Journey to the Center of the Earth','Jules Verne',72197,'f8c532b4d301f55adae230745148ae30f6da1db9','thrills','Down a volcano in Iceland and into a lost world underground.'],
+['jules-verne/around-the-world-in-eighty-days/george-makepeace-towle','Around the World in Eighty Days','Jules Verne',62832,'8e380bd08d5c68fc98c107d88eb8e08de8b1361a','thrills','A bet, a deadline and every kind of transport in 1872. Pure fun.'],
+['homer/the-odyssey/william-cullen-bryant','The Odyssey','Homer',119502,'b0a8b196f6813f15676895ff62ddbd3d6b2cd365','myths','Ten years trying to get home: monsters, witches and the Trojan horse aftermath.','homer_the-odyssey_william-cullen-bryant.epub'],
+['homer/the-iliad/william-cullen-bryant','The Iliad','Homer',155800,'b77a83c417d741b935f60002618656cb746b251a','myths','Achilles, Hector and the rage that shaped the Trojan War.','homer_the-iliad_william-cullen-bryant.epub'],
+['anonymous/beowulf/john-lesslie-hall','Beowulf','Anonymous',26094,'6987cbdffd469dcc558a5b6485feab5f6015b87b','myths','A hero, a monster and the monster\'s mum. One of the oldest stories in English.'],
+['thomas-malory/le-morte-darthur','Le Morte d\'Arthur','Thomas Malory',348489,'8f2597146ae8cff6711e004068639d527c9044ee','myths','King Arthur, Merlin, Lancelot and the Round Table, the classic version.'],
+['aesop/fables/v-s-vernon-jones','Aesop\'s Fables','Aesop',39596,'6d75fbc6472803e49d8dd2e14b2773ff268ec74f','myths','Tiny stories, big lessons. Read one in 60 seconds.'],
+['jacob-grimm_wilhelm-grimm/household-tales/margaret-hunt','Grimms\' Fairy Tales','The Brothers Grimm',282868,'aeb74c0b14a8082b6be7d77df426a448c7a74ec3','myths','The original fairy tales, before the movies softened them. Much darker than you remember.','jacob-grimm-wilhelm-grimm_household-tales_margaret-hunt.epub'],
+['jane-austen/pride-and-prejudice','Pride and Prejudice','Jane Austen',121970,'495dd49502f1fd5609a27a16f5af2f0a387accb4','classics','The enemies-to-lovers story everyone else is copying.'],
+['f-scott-fitzgerald/the-great-gatsby','The Great Gatsby','F. Scott Fitzgerald',48465,'399c03297cdb569cde0a0e487576c5fc3ca96ed3','classics','Parties, money and a man reinventing himself. Short and razor sharp.'],
+['oscar-wilde/the-picture-of-dorian-gray','The Picture of Dorian Gray','Oscar Wilde',79057,'dd3646f331ad1bb43a4085a8a343cd57fd114d9b','classics','He stays young and beautiful. His portrait does not. A story about image, before filters.'],
+['oscar-wilde/the-importance-of-being-earnest','The Importance of Being Earnest','Oscar Wilde',20536,'62bea6a8da03c34f32b33a92c83c51047ca397ab','classics','A play so witty it reads like a group chat. Done in about an hour.'],
+['charles-dickens/a-tale-of-two-cities','A Tale of Two Cities','Charles Dickens',136359,'8052b8e19157f995c2fe4aa4e6b0ae93bb31d75f','classics','"It was the best of times, it was the worst of times." London, Paris and the French Revolution.'],
+['victor-hugo/les-miserables/isabel-f-hapgood','Les Misérables','Victor Hugo',559207,'d24bd5229513305c563c9f12fc84b7f3408c4d15','classics','A stolen loaf of bread, a lifetime of being hunted and one of the biggest hearts in fiction.'],
+['lewis-carroll/alices-adventures-in-wonderland/john-tenniel','Alice\'s Adventures in Wonderland','Lewis Carroll',26738,'6646aa82efefe0c673971c9df73c778c6f87d383','classics','The original rabbit hole. Weirder and funnier than you think.'],
+['rudyard-kipling/the-jungle-book','The Jungle Book','Rudyard Kipling',50969,'4d3d870b2c7a93b6d2fdb83776d22b4451cde89b','classics','Mowgli, Baloo and Shere Khan, plus stories the films left out.'],
+['daniel-defoe/the-life-and-adventures-of-robinson-crusoe','Robinson Crusoe','Daniel Defoe',121071,'c86d59a7939558e327818543f284ec5b64f9bd93','classics','Shipwrecked alone for decades. The original survival story.'],
+['jonathan-swift/gullivers-travels','Gulliver\'s Travels','Jonathan Swift',104058,'b4a2953e3ddcd5f242f32bd2c36214859cdb5486','classics','Tiny people, giants and talking horses. Secretly a savage satire.'],
+['john-bunyan/the-pilgrims-progress','The Pilgrim\'s Progress','John Bunyan',109707,'d0b2a2d438f2e0169f4cc5e417bfeec4951997a3','faith','Written partly in prison, it became one of the most widely read Christian books ever.'],
+['thomas-a-kempis/the-imitation-of-christ/william-benham','The Imitation of Christ','Thomas à Kempis',62787,'87cda0dc82762a1630f0878d6cd9af34f264f092','faith','Short devotional chapters that have been read daily for about 600 years.'],
+['kahlil-gibran/the-prophet','The Prophet','Kahlil Gibran',12329,'49de4d87a6eba5378a56c6664272cfe7f5e50dea','faith','Poetic reflections on love, work, joy and sorrow. Under an hour to read, a lifetime to think about.']
+];
+const SHELVES = [
+['history','History that hits different','Empires, wars, pirates and survival. True stories wilder than fiction.'],
+['africa','Africa and the Black experience','First-hand stories of courage, freedom and genius.'],
+['quick','Quick reads, big impact','Finish in an afternoon. Under three hours each.'],
+['mind','Mind expanders','Old wisdom that still slaps.'],
+['thrills','Thrillers, monsters and adventure','The originals behind the movies.'],
+['myths','Myths and legends','The stories every other story borrows from.'],
+['classics','Big classics, zero homework energy','The famous ones, minus the exam stress.'],
+['faith','Faith and meaning','Books readers have returned to for centuries.']
+];
+
+// Expressions and word origins. Only well-documented origins are included.
+const WOW = [
+['Cross the Rubicon','Expression','To make a decision you can never take back.','In 49 BC Julius Caesar led his army across the Rubicon, a small river in northern Italy. Roman law banned generals from bringing troops across it, so crossing meant civil war. There was no going back.','Quitting my job to go full-time on the startup? Yeah, I crossed the Rubicon.','julius-caesar/commentaries-on-the-gallic-war/w-a-mcdevitte_w-s-bohn'],
+['A Pyrrhic victory','Expression','A win that costs you so much it is basically a loss.','King Pyrrhus of Epirus beat the Romans at Asculum in 279 BC but lost so many soldiers that, as Plutarch reports, he said one more victory like that would ruin him.','We won the argument but lost the friendship. Pyrrhic victory.'],
+['Meet your Waterloo','Expression','To face the final defeat that ends your run.','Napoleon, after years of victories, was finally beaten at the Battle of Waterloo in 1815. He never ruled again.','That final exam was my Waterloo.'],
+['Draconian','Word','Extremely harsh or strict.','Draco wrote Athens\' first written laws around 621 BC. They were so severe that even small crimes could carry the death penalty, and his name became a word for harshness.','The new no-phones policy is honestly draconian.'],
+['Boycott','Word','To refuse to deal with someone as a protest.','Captain Charles Boycott was a land agent in Ireland. In 1880, after he tried to evict tenants, the whole community refused to work for him, sell to him or speak to him. His name became the word.','Students decided to boycott the overpriced cafeteria.'],
+['Quarantine','Word','A period of isolation to stop disease spreading.','From the Italian "quaranta giorni", meaning forty days. During plague outbreaks, Venice made arriving ships wait forty days before anyone could come ashore.','Two weeks of quarantine and I finished four books.'],
+['Deadline','Word','The latest time something must be done.','During the American Civil War, some prison camps marked a "dead line" that prisoners would be shot for crossing. Newspapers later borrowed the word for print cut-off times.','The deadline is Friday, no extensions.'],
+['Red tape','Expression','Annoying official rules and paperwork that slow things down.','British government offices used to bind official documents with red ribbon. Getting through the paperwork meant literally cutting through the red tape.','Registering the business took three weeks of red tape.'],
+['Steal someone\'s thunder','Expression','To take credit or attention that should have gone to someone else.','In 1709 playwright John Dennis invented a new way to make thunder sounds on stage. His play flopped, but the theatre kept using his thunder effect in another show. He complained they had stolen his thunder.','She announced her engagement at my birthday. Stole my thunder.'],
+['Caught red-handed','Expression','Caught in the act of doing something wrong.','From old Scottish law, where someone caught "with red hand" had blood still on their hands from the crime.','He was caught red-handed eating the last suya.'],
+['Pass the buck','Expression','To push responsibility onto someone else.','In 19th-century poker, a marker called the "buck" showed whose turn it was to deal, and players passed it along. US President Truman flipped it with a desk sign: "The buck stops here."','Every department kept passing the buck until nobody fixed it.'],
+['Throw down the gauntlet','Expression','To openly challenge someone.','A gauntlet is an armoured glove. In medieval times a knight threw one on the ground as a challenge; picking it up meant accepting.','Our rival just dropped their prices. Gauntlet thrown.'],
+['Show your true colours','Expression','To reveal what you are really like.','"Colours" are a ship\'s flags. Ships sometimes sailed under a false flag to get close to an enemy, then raised their real colours before attacking.','He showed his true colours the moment money was involved.'],
+['Freelance','Word','Working for yourself instead of one employer.','Walter Scott used "free lance" in his 1819 novel Ivanhoe for a medieval mercenary knight whose lance was not pledged to any lord. Hired spear for hire.','She quit her agency job to freelance.'],
+['The writing is on the wall','Expression','The signs clearly show that trouble is coming.','In the Book of Daniel, a mysterious hand writes on the wall during King Belshazzar\'s feast. Daniel reads it as the end of his kingdom, and the king falls that night.','Sales dropped three quarters in a row. The writing was on the wall.'],
+['Go the extra mile','Expression','To do more than what is expected.','From Jesus in Matthew 5:41: "whosoever shall compel thee to go a mile, go with him twain." Roman soldiers could force locals to carry their gear for one mile.','The tutor went the extra mile and stayed after class.'],
+['By the skin of your teeth','Expression','Only just, by the smallest possible margin.','From the Book of Job 19:20, where Job says he has escaped "with the skin of my teeth".','I caught the bus by the skin of my teeth.'],
+['Feet of clay','Expression','A hidden weakness in someone people admire.','In Daniel 2, King Nebuchadnezzar dreams of a huge statue of gold, silver, bronze and iron standing on feet of iron and clay. A stone strikes the weak feet and the whole thing collapses.','The influencer turned out to have feet of clay.'],
+['Hands down','Expression','Easily, without question.','From horse racing. A jockey far ahead could relax and lower his hands on the reins and still win.','Jollof at my mum\'s house wins, hands down.'],
+['Loose cannon','Expression','Someone unpredictable who could cause damage.','On old wooden warships, a heavy cannon that broke free of its ropes could roll across the deck in rough seas and crush anything in its path.','Do not let him speak to the press. He is a loose cannon.'],
+['Bury the hatchet','Expression','To make peace and end a quarrel.','Colonial-era accounts describe Native American nations, including the Haudenosaunee, burying weapons as part of making peace.','After ten years, the two brothers finally buried the hatchet.'],
+['Serendipity','Word','Finding something good by happy accident.','Coined by writer Horace Walpole in 1754, inspired by a Persian fairy tale, "The Three Princes of Serendip", whose heroes kept discovering things they were not looking for. Serendip is an old name for Sri Lanka.','Found my favourite café by pure serendipity.'],
+['Robot','Word','A machine that does work automatically.','From the 1920 Czech play R.U.R. by Karel Čapek. The word comes from "robota", meaning forced labour. Karel said his brother Josef suggested it.','The factory now has more robots than workers.'],
+['Clue','Word','A piece of evidence that helps solve a mystery.','Originally "clew", a ball of thread. In Greek myth, Theseus used a ball of thread to find his way out of the Minotaur\'s labyrinth.','Detectives found the first clue in the car.'],
+['Muscle','Word','Body tissue that moves your bones.','From Latin "musculus", meaning "little mouse". Romans thought a flexing muscle looked like a mouse moving under the skin.','Leg day: every muscle is crying.'],
+['Okay','Word','Fine, alright, approved.','Born as a joke in Boston newspapers in 1839, short for "oll korrect", a deliberate misspelling of "all correct". It then spread worldwide.','Okay, let us do it.'],
+['Goodbye','Word','What you say when leaving.','A contraction of "God be with ye", squeezed down over centuries.','Goodbye, see you tomorrow.'],
+['Disaster','Word','A sudden event that causes great damage.','From Italian "disastro", literally "bad star". People believed bad events came from unlucky positions of the stars and planets.','The group project was a disaster.'],
+['Window','Word','An opening in a wall for light and air.','From Old Norse "vindauga", meaning "wind eye". Early windows were just holes in the roof or wall.','Open the window, it is hot.'],
+['Nice','Word','Pleasant, kind.','It once meant "foolish" or "ignorant", from Latin "nescius", not knowing. Over 700 years it slowly flipped to the meaning we use now.','That was a nice thing to do.'],
+['Silly','Word','Foolish, not serious.','From Old English "sælig", meaning blessed or happy. Its meaning drifted from blessed, to innocent, to pitiable, to foolish.','Stop being silly.'],
+['Okra','Word','A green pod vegetable used in soups and stews.','From the Igbo word "ọkwụrụ". It travelled with West Africans across the Atlantic, and English picked it up.','Okra soup with fresh fish? Say less.'],
+['Banana','Word','The yellow fruit.','From a West African language, likely Wolof "banaana", brought into Europe by Portuguese and Spanish traders.','Plantain and banana are cousins, not twins.'],
+['Sahara','Word','The largest hot desert in the world.','From Arabic "ṣaḥrāʾ", which simply means "desert". So "Sahara Desert" literally means "Desert Desert".','The Sahara is roughly the size of the United States.'],
+['Lagos','Word','Nigeria\'s biggest city.','Portuguese for "lakes", the name Portuguese sailors gave the area. Its older Yoruba name is Eko.','Lagos traffic is a lifestyle.'],
+['Nigeria','Word','The country.','Coined in 1897 by journalist Flora Shaw, who later married Lord Lugard, in an essay in The Times. She built it from the River Niger.','Nigeria became independent on 1 October 1960.'],
+['Safari','Word','A journey to see wild animals.','Swahili for "journey", from the Arabic "safar", travel.','We are planning a safari in Kenya.'],
+['Juggernaut','Word','A huge, unstoppable force.','From Jagannath, a form of the Hindu god Vishnu. Huge chariots carry his image during a festival in Puri, India, and early European writers described them as unstoppable.','That startup is a juggernaut now.'],
+['Tycoon','Word','A very rich, powerful businessperson.','From Japanese "taikun", "great lord", a title foreigners used for the shogun.','An oil tycoon bought the club.'],
+['Shampoo','Word','Soap for washing hair.','From Hindi "chāmpo", meaning "press" or "knead", as in a head massage. It came into English in the 1700s.','Out of shampoo again.'],
+['Jumbo','Word','Extra large.','Named after Jumbo, a giant African elephant at London Zoo who was sold to circus owner P. T. Barnum in 1882 and became a global celebrity.','Jumbo fries, please.'],
+['Ketchup','Word','Tomato sauce.','Likely from Hokkien Chinese "kê-tsiap", a fermented fish sauce. Tomatoes were added centuries later.','Ketchup on jollof is a crime.'],
+['Mesmerize','Word','To hold someone\'s attention completely.','From Franz Mesmer, an 18th-century doctor who claimed he could heal using "animal magnetism" and seemed to put people into trances.','The dancers had the crowd mesmerized.']
+];
+
+// Offline history facts. Shown when the live feed is unavailable, and used in the quiz.
+const FACTS = [
+[-30,'Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid of Giza.','🏛️'],
+[1096,'Teaching was already happening at Oxford by 1096, more than 200 years before the Aztec capital Tenochtitlan was founded in 1325.','🎓'],
+[1324,'Mansa Musa of Mali passed through Cairo on pilgrimage with so much gold, and gave so much away, that writers said its value there dropped for years.','👑'],
+[859,'Fatima al-Fihri founded al-Qarawiyyin in Fez, Morocco, in 859. It is often described as the oldest university still operating.','📚'],
+[1896,'The Anglo-Zanzibar War on 27 August 1896 is often called the shortest war in history. It was over in under an hour.','⏱️'],
+[1896,'On 1 March 1896 Ethiopia defeated an invading Italian army at the Battle of Adwa and kept its independence.','🇪🇹'],
+[1900,'In 1900 Yaa Asantewaa, queen mother of Ejisu, led the Asante war against the British known as the War of the Golden Stool.','🛡️'],
+[1914,'Northern and Southern Nigeria were joined into one colony in 1914 under Frederick Lugard.','🗺️'],
+[1960,'Nigeria became independent from Britain on 1 October 1960.','🇳🇬'],
+[1897,'The name "Nigeria" was first suggested in 1897 by journalist Flora Shaw in The Times.','📰'],
+[1789,'Olaudah Equiano, who wrote that he was born in Igboland, published his life story in 1789. It became a bestseller and a weapon against the slave trade.','✊🏾'],
+[1876,'Vikings did not wear horned helmets in battle. The look became popular after costumes for a Wagner opera production in 1876.','🪖'],
+[1915,'In 1915 Shackleton\'s ship Endurance was crushed by Antarctic ice. Every one of the 28 men survived.','🧊'],
+[1932,'In 1932 Australia sent soldiers with machine guns against emus damaging farms. The emus mostly won. It is known as the Great Emu War.','🐦'],
+[1843,'Ada Lovelace published what is considered the first computer program in 1843, for a machine that was never fully built.','💻'],
+[1455,'Johannes Gutenberg printed his famous Bible around 1455. Project Gutenberg, the free ebook library, is named after him.','🖨️'],
+[-75,'As a young man around 75 BC, Julius Caesar was kidnapped by pirates. Plutarch says he told them to raise his ransom, then later came back and punished them.','🏴‍☠️'],
+[1897,'In 1897 British forces looted thousands of artworks from Benin City, now known as the Benin Bronzes. Some have since been returned to Nigeria.','🗿'],
+[2012,'When militants occupied Timbuktu in 2012 and 2013, librarians secretly smuggled hundreds of thousands of old manuscripts to safety.','📜'],
+[1922,'Howard Carter opened Tutankhamun\'s tomb in Egypt in November 1922, one of the most famous finds in archaeology.','⚱️'],
+[1969,'Apollo 11 landed on the Moon on 20 July 1969. Its guidance computer had about 4 KB of working memory, a tiny fraction of any phone today.','🌕'],
+[1928,'Alexander Fleming discovered penicillin in 1928 after noticing mould killing bacteria in a dish he had left out.','🧫'],
+[1953,'In 1953 Edmund Hillary and Tenzing Norgay became the first people confirmed to reach the top of Mount Everest.','🏔️'],
+[1963,'The Organisation of African Unity, which became the African Union, was founded in Addis Ababa in 1963.','🌍']
+];
+
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const tag = (name, value) => {
+  const node = document.createElement(name);
+  if (value !== undefined) node.textContent = value;
+  return node;
+};
+const ext = name => name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+const basicName = name => name.replace(/\.[^.]+$/, '') || name;
+const imageTypes = {png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',avif:'image/avif',bmp:'image/bmp',ico:'image/x-icon',svg:'image/svg+xml'};
+const mediaTypes = {mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',m4a:'audio/mp4',aac:'audio/aac',flac:'audio/flac',opus:'audio/ogg',mp4:'video/mp4',m4v:'video/mp4',webm:'video/webm',ogv:'video/ogg',mov:'video/quicktime',mkv:'video/x-matroska'};
+const textTypes = new Set('txt md markdown csv tsv json xml yaml yml log ini css js ts jsx tsx html htm py java c cpp h rs go sh sql srt vtt rtf'.split(' '));
+const kind = file => {
+  const type = ext(file.name);
+  if (type === 'epub' || type === 'cbz') return 'Books';
+  if (Object.hasOwn(imageTypes,type)) return 'Images';
+  if (Object.hasOwn(mediaTypes,type)) return 'Media';
+  if (textTypes.has(type) || ['pdf','docx','xlsx','pptx','odt','ods','odp'].includes(type) || file.type.startsWith('text/')) return 'Documents';
+  return 'Other';
+};
+const formatSize = size => size >= 1048576 ? (size/1048576).toFixed(1)+' MB' : size >= 1024 ? (size/1024).toFixed(1)+' KB' : size+' B';
+const decoder = new TextDecoder();
+const xml = markup => new DOMParser().parseFromString(markup,'application/xml');
+const nodes = (root,name) => root ? Array.from(root.getElementsByTagNameNS('*',name)) : [];
+const first = (root,name) => nodes(root,name)[0];
+function resolvePath(source, relative) {
+  const base = new URL(source.split('/').map(encodeURIComponent).join('/'),'https://shelf.invalid/');
+  const url = new URL(relative,base);
+  if (url.origin !== base.origin) return '';
+  return decodeURIComponent(url.pathname.slice(1));
+}
+
+async function readZip(file) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const view = new DataView(bytes.buffer);
+  const u16 = at => view.getUint16(at,true);
+  const u32 = at => view.getUint32(at,true);
+  let end = bytes.length - 22;
+  const minimum = Math.max(0,end - 65535);
+  while (end >= minimum && !(u32(end) === 0x06054b50 && end + 22 + u16(end+20) === bytes.length)) end--;
+  if (end < minimum) throw Error('This is not a readable ZIP archive.');
+  if (u16(end+4) || u16(end+6) || u16(end+10) === 65535) throw Error('This archive uses an unsupported ZIP format.');
+  const entries = new Map();
+  let offset = u32(end+16);
+  for (let index = 0; index < u16(end+10); index++) {
+    if (u32(offset) !== 0x02014b50) throw Error('The ZIP directory is damaged.');
+    const length = u16(offset+28);
+    const path = decoder.decode(bytes.subarray(offset+46,offset+46+length));
+    entries.set(path,{flags:u16(offset+8),method:u16(offset+10),packed:u32(offset+20),size:u32(offset+24),local:u32(offset+42)});
+    offset += 46 + length + u16(offset+30) + u16(offset+32);
+  }
+  async function read(path) {
+    const entry = entries.get(path);
+    if (!entry) throw Error('Missing file inside the archive.');
+    if (entry.flags & 1) throw Error('This archive is password-protected.');
+    if (entry.size > 96 * 1024 * 1024) throw Error('This archive entry is too large to preview.');
+    const at = entry.local;
+    if (u32(at) !== 0x04034b50) throw Error('This archive entry is damaged.');
+    const start = at + 30 + u16(at+26) + u16(at+28);
+    const content = bytes.subarray(start,start+entry.packed);
+    if (content.length !== entry.packed) throw Error('This archive entry is incomplete.');
+    if (entry.method === 0 && content.length === entry.size) return content;
+    if (entry.method !== 8) throw Error('This archive uses unsupported compression.');
+    const stream = new Blob([content]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const reader = stream.getReader();
+    const output = new Uint8Array(entry.size);
+    let written = 0;
+    while (true) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      if (written + value.length > output.length) {
+        await reader.cancel();
+        throw Error('This archive entry has an invalid size.');
+      }
+      output.set(value,written);
+      written += value.length;
+    }
+    if (written !== output.length) throw Error('This archive entry is incomplete.');
+    return output;
+  }
+  return {entries,read,text:async path => decoder.decode(await read(path))};
+}
+
+async function loadBook(file) {
+  const zip = await readZip(file);
+  const container = xml(await zip.text('META-INF/container.xml'));
+  const opf = first(container,'rootfile')?.getAttribute('full-path');
+  const packageDocument = xml(await zip.text(opf));
+  const manifest = new Map(nodes(packageDocument,'item').map(item => [item.getAttribute('id'),item]));
+  const chapters = nodes(packageDocument,'itemref').map(item => {
+    const href = manifest.get(item.getAttribute('idref'))?.getAttribute('href');
+    return href ? resolvePath(opf,href) : '';
+  }).filter(path => zip.entries.has(path));
+  if (!chapters.length) throw Error('This EPUB has no readable chapters.');
+  const names = new Map();
+  const nav = Array.from(manifest.values()).find(item => (item.getAttribute('properties') || '').split(/\s+/).includes('nav'));
+  const ncx = manifest.get(first(packageDocument,'spine')?.getAttribute('toc')) || Array.from(manifest.values()).find(item => item.getAttribute('media-type') === 'application/x-dtbncx+xml');
+  try {
+    if (nav) {
+      const path = resolvePath(opf,nav.getAttribute('href'));
+      const tree = new DOMParser().parseFromString(await zip.text(path),'text/html');
+      const toc = Array.from(tree.querySelectorAll('nav')).find(node => node.getAttribute('epub:type') === 'toc') || tree.querySelector('nav');
+      for (const link of toc?.querySelectorAll('a[href]') || []) {
+        const target = resolvePath(path,link.getAttribute('href'));
+        if (!names.has(target)) names.set(target,link.textContent.trim());
+      }
+    } else if (ncx) {
+      const path = resolvePath(opf,ncx.getAttribute('href'));
+      const tree = xml(await zip.text(path));
+      for (const point of nodes(tree,'navPoint')) {
+        const target = resolvePath(path,first(point,'content').getAttribute('src'));
+        if (!names.has(target)) names.set(target,first(point,'text').textContent.trim());
+      }
+    }
+  } catch { /* A broken contents list still leaves the spine readable. */ }
+  const coverId = nodes(packageDocument,'meta').find(meta => meta.getAttribute('name') === 'cover')?.getAttribute('content');
+  const coverItem = manifest.get(coverId) || Array.from(manifest.values()).find(item => (item.getAttribute('properties') || '').split(/\s+/).includes('cover-image'));
+  let cover;
+  if (coverItem) {
+    try {
+      const path = resolvePath(opf,coverItem.getAttribute('href'));
+      const mime = imageTypes[ext(path)];
+      if (mime) cover = new Blob([await zip.read(path)],{type:mime});
+    } catch { /* The cover is optional. */ }
+  }
+  const weights = chapters.map(path => Math.max(1,zip.entries.get(path)?.size || 1));
+  return {zip,chapters,names,cover,weights,title:first(packageDocument,'title')?.textContent.trim(),author:first(packageDocument,'creator')?.textContent.trim()};
+}
+
+async function loadComic(file) {
+  const zip = await readZip(file);
+  const pages = sortedPaths(zip,/\.(png|jpe?g|gif|webp|avif|bmp)$/i).filter(path => !path.startsWith('__MACOSX/') && !path.split('/').pop().startsWith('.'));
+  if (!pages.length) throw Error('This comic archive has no readable pages.');
+  const names = new Map(pages.map((path,index) => [path,'Page '+(index+1)]));
+  let cover;
+  try { cover = new Blob([await zip.read(pages[0])],{type:imageTypes[ext(pages[0])]}); } catch { /* The cover is optional. */ }
+  return {zip,chapters:pages,names,cover,comic:true,weights:pages.map(() => 1),title:basicName(file.name)};
+}
+const loadReadable = file => ext(file.name) === 'cbz' ? loadComic(file) : loadBook(file);
+
+async function renderPage(book,path,urls) {
+  const page = tag('article');
+  page.className = 'reading comic';
+  const image = tag('img');
+  image.alt = book.names.get(path) || '';
+  const url = URL.createObjectURL(new Blob([await book.zip.read(path)],{type:imageTypes[ext(path)]}));
+  urls.push(url);
+  image.src = url;
+  page.append(image);
+  return page;
+}
+
+function bookProgress(book,index,fraction) {
+  const weights = book.weights || book.chapters.map(() => 1);
+  const total = weights.reduce((sum,value) => sum + value,0);
+  const before = weights.slice(0,index).reduce((sum,value) => sum + value,0);
+  return Math.min(1,Math.max(0,(before + weights[index] * (fraction || 0)) / total));
+}
+
+function inlineMarkdown(source,parent) {
+  const pattern = /(`[^`]+`)|(\*\*[^*]+\*\*|__[^_]+__)|(\*[^*\s][^*]*\*|_[^_\s][^_]*_)|(!?\[[^\]]*\]\([^)\s]+(?:\s+"[^"]*")?\))/g;
+  let last = 0, match;
+  while ((match = pattern.exec(source))) {
+    if (match.index > last) parent.append(source.slice(last,match.index));
+    const token = match[0];
+    if (match[1]) parent.append(tag('code',token.slice(1,-1)));
+    else if (match[2]) { const node = tag('strong'); inlineMarkdown(token.slice(2,-2),node); parent.append(node); }
+    else if (match[3]) { const node = tag('em'); inlineMarkdown(token.slice(1,-1),node); parent.append(node); }
+    else {
+      const [, label, href] = token.match(/^!?\[([^\]]*)\]\(([^)\s]+)/);
+      if (token.startsWith('!')) parent.append(label ? '['+label+']' : '');
+      else if (/^(https?:|mailto:)/i.test(href)) {
+        const link = tag('a');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        inlineMarkdown(label,link);
+        parent.append(link);
+      } else inlineMarkdown(label,parent);
+    }
+    last = match.index + token.length;
+  }
+  if (last < source.length) parent.append(source.slice(last));
+}
+
+function markdown(source) {
+  const view = tag('article');
+  view.className = 'reading';
+  const lines = source.replace(/\r\n?/g,'\n').split('\n');
+  let paragraph = [], list = null, quote = null;
+  const closeParagraph = () => {
+    if (!paragraph.length) return;
+    const node = tag('p');
+    inlineMarkdown(paragraph.join(' '),node);
+    (quote || view).append(node);
+    paragraph = [];
+  };
+  const closeBlocks = () => { closeParagraph(); list = null; quote = null; };
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    const fence = line.match(/^\s*(```|~~~)/);
+    if (fence) {
+      closeBlocks();
+      const code = [];
+      while (++i < lines.length && !lines[i].trim().startsWith(fence[1])) code.push(lines[i]);
+      const pre = tag('pre');
+      pre.append(tag('code',code.join('\n')));
+      view.append(pre);
+      continue;
+    }
+    if (!line.trim()) { closeBlocks(); continue; }
+    if (line.startsWith('>')) {
+      if (!quote) { closeBlocks(); quote = tag('blockquote'); view.append(quote); }
+      line = line.replace(/^>\s?/,'');
+      if (!line.trim()) { closeParagraph(); continue; }
+    } else if (quote && !paragraph.length) quote = null;
+    const heading = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (heading) {
+      closeParagraph(); list = null;
+      const node = tag('h'+heading[1].length);
+      inlineMarkdown(heading[2],node);
+      (quote || view).append(node);
+      continue;
+    }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { closeBlocks(); view.append(tag('hr')); continue; }
+    const item = line.match(/^\s*([-*+]|\d+[.)])\s+(.*)$/);
+    if (item) {
+      closeParagraph();
+      const ordered = /\d/.test(item[1]);
+      if (!list || (list.localName === 'ol') !== ordered) { list = tag(ordered ? 'ol' : 'ul'); (quote || view).append(list); }
+      const li = tag('li');
+      inlineMarkdown(item[2].replace(/^\[( |x)\]\s+/i,(all,mark) => mark === ' ' ? '☐ ' : '☑ '),li);
+      list.append(li);
+      continue;
+    }
+    if (list && /^\s{2,}/.test(line) && list.lastChild) { list.lastChild.append(' '); inlineMarkdown(line.trim(),list.lastChild); continue; }
+    list = null;
+    paragraph.push(line.trim());
+  }
+  closeParagraph();
+  return view;
+}
+
+const htmlTags = new Set('a p div span section article h1 h2 h3 h4 h5 h6 ul ol li dl dt dd blockquote pre code em i b strong u s sub sup br hr img figure figcaption table thead tbody tr th td'.split(' '));
+const ignoredTags = new Set('head script style iframe object embed form template'.split(' '));
+async function renderChapter(book,path,urls,jump) {
+  const source = new DOMParser().parseFromString(await book.zip.text(path),'text/html');
+  const reading = tag('article');
+  reading.className = 'reading';
+  const pending = [];
+  function copy(input,parent) {
+    if (input.nodeType === Node.TEXT_NODE) {
+      parent.append(document.createTextNode(input.data));
+      return;
+    }
+    if (input.nodeType !== Node.ELEMENT_NODE) return;
+    const name = input.localName;
+    if (ignoredTags.has(name)) return;
+    let output = parent;
+    if (name === 'img' || name === 'image') {
+      output = tag('img');
+      output.alt = input.getAttribute('alt') || '';
+      const src = input.getAttribute('src') || input.getAttribute('href') || input.getAttribute('xlink:href');
+      if (src) pending.push((async () => {
+        const imagePath = resolvePath(path,src);
+        const mime = imageTypes[ext(imagePath)];
+        if (mime && book.zip.entries.has(imagePath)) {
+          const url = URL.createObjectURL(new Blob([await book.zip.read(imagePath)],{type:mime}));
+          urls.push(url);
+          output.src = url;
+        }
+      })().catch(() => {}));
+      parent.append(output);
+      return;
+    }
+    if (htmlTags.has(name)) {
+      output = tag(name);
+      const id = input.getAttribute('id') || input.getAttribute('name');
+      if (id) output.dataset.anchor = id;
+      if (name === 'a' && input.hasAttribute('href')) {
+        const href = input.getAttribute('href');
+        try {
+          const target = book.chapters.indexOf(resolvePath(path,href));
+          const hash = href.includes('#') ? decodeURIComponent(href.split('#').slice(1).join('#')) : '';
+          if (target >= 0) {
+            output.href = '#';
+            output.addEventListener('click', event => {
+              event.preventDefault();
+              jump(target,hash);
+            });
+          }
+        } catch { /* Leave malformed and external links as text. */ }
+      }
+      parent.append(output);
+    }
+    for (const child of input.childNodes) copy(child,output);
+  }
+  for (const child of source.body.childNodes) copy(child,reading);
+  await Promise.all(pending);
+  return reading;
+}
+function table(rows) {
+  const result = tag('table');
+  for (const values of rows) {
+    const row = tag('tr');
+    for (const value of values) row.append(tag('td',value));
+    result.append(row);
+  }
+  return result;
+}
+const sortedPaths = (zip,pattern) => [...zip.entries.keys()].filter(path => pattern.test(path)).sort((a,b) => a.localeCompare(b,undefined,{numeric:true}));
+function csvRows(source,separator) {
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (char === '"') {
+      if (quoted && source[i+1] === '"') { field += '"'; i++; }
+      else if (quoted || field === '') quoted = !quoted;
+      else field += char;
+    } else if (!quoted && char === separator) {
+      row.push(field);
+      field = '';
+    } else if (!quoted && (char === '\n' || char === '\r')) {
+      rows.push([...row,field]);
+      row = [];
+      field = '';
+      if (char === '\r' && source[i+1] === '\n') i++;
+    } else field += char;
+  }
+  if (field || row.length) rows.push([...row,field]);
+  return rows;
+}
+const children = (node,name) => Array.from(node?.children || []).filter(child => child.localName === name);
+const wordValue = node => node?.getAttribute('w:val') ?? [...(node?.attributes || [])].find(attr => attr.localName === 'val')?.value;
+const wordOn = node => !!node && !['0','false','none','off'].includes(String(wordValue(node)).toLowerCase());
+async function wordDocument(zip,view) {
+  const doc = xml(await zip.text('word/document.xml'));
+  const styles = new Map();
+  if (zip.entries.has('word/styles.xml')) {
+    try {
+      for (const style of nodes(xml(await zip.text('word/styles.xml')),'style')) {
+        const id = [...style.attributes].find(attr => attr.localName === 'styleId')?.value;
+        if (id) styles.set(id,(wordValue(first(style,'name')) || id).toLowerCase());
+      }
+    } catch { /* Styles only improve headings. */ }
+  }
+  const headingLevel = paragraph => {
+    const id = wordValue(first(children(paragraph,'pPr')[0],'pStyle'));
+    if (!id) return 0;
+    const name = styles.get(id) || id.toLowerCase();
+    if (name === 'title') return 1;
+    if (name === 'subtitle') return 2;
+    const level = name.match(/heading\s*(\d)/);
+    return level ? Math.min(6,Number(level[1])) : 0;
+  };
+  function runs(paragraph,parent) {
+    for (const child of paragraph.children) {
+      if (child.localName === 'hyperlink' || child.localName === 'smartTag' || child.localName === 'ins') { runs(child,parent); continue; }
+      if (child.localName !== 'r') continue;
+      const properties = children(child,'rPr')[0];
+      let target = parent;
+      for (const [name,element] of [['b','strong'],['i','em'],['u','u'],['strike','s']]) {
+        const flag = children(properties,name)[0];
+        if (flag && (name !== 'u' || wordValue(flag) !== 'none') && wordOn(flag)) {
+          const wrapper = tag(element);
+          target.append(wrapper);
+          target = wrapper;
+        }
+      }
+      for (const part of child.children) {
+        if (part.localName === 't') target.append(part.textContent);
+        else if (part.localName === 'tab') target.append('\t');
+        else if (part.localName === 'br' || part.localName === 'cr') target.append(tag('br'));
+      }
+    }
+  }
+  let list = null;
+  function block(node,parent) {
+    if (node.localName === 'sdt') { for (const child of children(node,'sdtContent')[0]?.children || []) block(child,parent); return; }
+    if (node.localName === 'tbl') {
+      list = null;
+      const result = tag('table');
+      for (const row of children(node,'tr')) {
+        const tr = tag('tr');
+        for (const cell of children(row,'tc')) {
+          const td = tag('td');
+          for (const [index,paragraph] of nodes(cell,'p').entries()) {
+            if (index) td.append(tag('br'));
+            runs(paragraph,td);
+          }
+          tr.append(td);
+        }
+        result.append(tr);
+      }
+      parent.append(result);
+      return;
+    }
+    if (node.localName !== 'p') return;
+    const level = headingLevel(node);
+    const listItem = !level && first(children(node,'pPr')[0],'numPr');
+    const output = tag(level ? 'h'+level : listItem ? 'li' : 'p');
+    runs(node,output);
+    if (!output.textContent.trim() && !output.querySelector('br')) { if (!listItem) list = null; return; }
+    if (listItem) {
+      if (!list) { list = tag('ul'); parent.append(list); }
+      list.append(output);
+    } else {
+      list = null;
+      parent.append(output);
+    }
+  }
+  for (const node of first(doc,'body')?.children || []) block(node,view);
+}
+async function office(file,type) {
+  const zip = await readZip(file);
+  const view = tag('article');
+  if (type === 'docx') {
+    view.className = 'reading';
+    await wordDocument(zip,view);
+  } else if (type === 'odt') {
+    view.className = 'reading';
+    const doc = xml(await zip.text('content.xml'));
+    for (const paragraph of nodes(doc,'p')) view.append(tag('p',paragraph.textContent));
+  } else if (type === 'pptx') {
+    const slides = sortedPaths(zip,/^ppt\/slides\/slide\d+\.xml$/);
+    view.className = 'reading';
+    for (const [index,path] of slides.entries()) {
+      const doc = xml(await zip.text(path));
+      view.append(tag('h2','Slide '+(index+1)));
+      for (const paragraph of nodes(doc,'p')) {
+        const value = nodes(paragraph,'t').map(node => node.textContent).join('');
+        if (value) view.append(tag('p',value));
+      }
+    }
+  } else if (type === 'xlsx') {
+    const workbookPath = 'xl/workbook.xml';
+    const workbook = xml(await zip.text(workbookPath));
+    const relations = xml(await zip.text('xl/_rels/workbook.xml.rels'));
+    const paths = new Map(nodes(relations,'Relationship').map(node => [node.getAttribute('Id'),node.getAttribute('Target')]));
+    const shared = zip.entries.has('xl/sharedStrings.xml') ? nodes(xml(await zip.text('xl/sharedStrings.xml')),'si').map(node => nodes(node,'t').map(text => text.textContent).join('')) : [];
+    for (const sheet of nodes(workbook,'sheet')) {
+      const id = [...sheet.attributes].find(attr => attr.localName === 'id')?.value;
+      const target = paths.get(id);
+      if (!target) continue;
+      const data = xml(await zip.text(resolvePath(workbookPath,target)));
+      view.append(tag('h2',sheet.getAttribute('name')));
+      view.append(table(nodes(data,'row').map(row => {
+        const values = [];
+        for (const cell of nodes(row,'c')) {
+          const column = (cell.getAttribute('r') || '').match(/^[A-Z]+/)?.[0];
+          const position = column ? [...column].reduce((sum,letter) => sum*26 + letter.charCodeAt(0)-64,0)-1 : values.length;
+          const value = first(cell,'v')?.textContent || '';
+          const type = cell.getAttribute('t');
+          if (position < 16384) values[position] = type === 's' ? shared[Number(value)] || '' : type === 'inlineStr' ? first(cell,'is')?.textContent || '' : value;
+        }
+        return Array.from(values,value => value ?? '');
+      })));
+    }
+  } else {
+    const document = xml(await zip.text('content.xml'));
+    if (type === 'ods') {
+      for (const sheet of nodes(document,'table')) {
+        const name = [...sheet.attributes].find(attr => attr.localName === 'name')?.value || 'Sheet';
+        view.append(tag('h2',name),table(nodes(sheet,'table-row').map(row =>
+          Array.from(row.children).filter(cell => cell.localName.endsWith('table-cell')).flatMap(cell => {
+            const repeat = Number([...cell.attributes].find(attr => attr.localName === 'number-columns-repeated')?.value) || 1;
+            return Array(Math.min(256,Math.max(1,repeat))).fill(nodes(cell,'p').map(p => p.textContent).join(' '));
+          })
+        )));
+      }
+    } else {
+      for (const [index,page] of nodes(document,'page').entries()) {
+        view.append(tag('h2','Slide '+(index+1)));
+        for (const paragraph of nodes(page,'p')) view.append(tag('p',paragraph.textContent));
+      }
+    }
+  }
+  if (!view.hasChildNodes()) view.append(tag('p','There is no content Shelf can preview in this document.'));
+  return view;
+}
+
+function database() {
+  return new Promise((resolve,reject) => {
+    const request = indexedDB.open('shelf-offline-v1',1);
+    request.onupgradeneeded = () => request.result.createObjectStore('files',{keyPath:'id'});
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+const db = database().catch(() => null);
+async function storage(mode,action) {
+  const connection = await db;
+  if (!connection) throw Error('Local storage is unavailable.');
+  return new Promise((resolve,reject) => {
+    const transaction = connection.transaction('files',mode);
+    const request = action(transaction.objectStore('files'));
+    transaction.oncomplete = () => resolve(request.result);
+    transaction.onabort = () => reject(transaction.error);
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+const records = new Map();
+let active = null, book = null, chapter = 0, revision = 0, chapterRevision = 0;
+let viewURLs = [];
+let importQueue = Promise.resolve();
+const revoke = urls => urls.forEach(url => URL.revokeObjectURL(url));
+function objectURL(blob,urls = viewURLs) {
+  const url = URL.createObjectURL(blob);
+  urls.push(url);
+  return url;
+}
+
+// Covers and thumbnails are cached per file so search and filters don't rebuild every image.
+const coverCache = new Map();
+function coverURL(item) {
+  if (coverCache.has(item.id)) return coverCache.get(item.id);
+  const imageMime = imageTypes[ext(item.file.name)];
+  const source = item.thumb || item.cover || (imageMime ? item.file.slice(0,item.file.size,imageMime) : null);
+  const url = source ? URL.createObjectURL(source) : null;
+  coverCache.set(item.id,url);
+  return url;
+}
+function forgetCover(id) {
+  const url = coverCache.get(id);
+  if (url) URL.revokeObjectURL(url);
+  coverCache.delete(id);
+}
+async function thumbnail(blob) {
+  if (!blob || typeof createImageBitmap !== 'function') return null;
+  try {
+    const bitmap = await createImageBitmap(blob);
+    const scale = Math.min(1,480 / Math.max(bitmap.width,bitmap.height));
+    if (scale === 1 && blob.size < 400 * 1024) { bitmap.close(); return null; }
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1,Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+    bitmap.close();
+    return await new Promise(resolve => canvas.toBlob(resolve,'image/webp',0.82));
+  } catch { return null; }
+}
+
+// Reading settings are kept in this browser between visits.
+const settingDefaults = {theme:'dark',font:'serif',size:20,spacing:'normal',width:'normal'};
+const fonts = {serif:'Georgia,"Iowan Old Style","Times New Roman",serif',sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',mono:'ui-monospace,Menlo,Consolas,monospace'};
+const spacings = {compact:1.5,normal:1.68,relaxed:1.9};
+const widths = {narrow:'600px',normal:'710px',wide:'920px'};
+let settings = {...settingDefaults};
+try { Object.assign(settings,JSON.parse(localStorage.getItem('shelf-settings') || '{}')); } catch { /* Settings are optional. */ }
+function applySettings(save = true) {
+  const place = book && readingBlocks.length ? readingPosition() : null;
+  settings.size = Math.min(36,Math.max(14,Number(settings.size) || 20));
+  for (const [key,options] of [['theme',['dark','sepia','light']],['font',fonts],['spacing',spacings],['width',widths]]) {
+    const valid = Array.isArray(options) ? options.includes(settings[key]) : Object.hasOwn(options,settings[key]);
+    if (!valid) settings[key] = settingDefaults[key];
+  }
+  const root = document.documentElement.style;
+  root.setProperty('--reading-size',settings.size+'px');
+  root.setProperty('--reading-font',fonts[settings.font]);
+  root.setProperty('--reading-line',String(spacings[settings.spacing]));
+  root.setProperty('--reading-width',widths[settings.width]);
+  document.body.classList.remove('theme-dark','theme-sepia','theme-light');
+  document.body.classList.add('theme-'+settings.theme);
+  $('set-theme').value = settings.theme;
+  $('set-font').value = settings.font;
+  $('set-spacing').value = settings.spacing;
+  $('set-width').value = settings.width;
+  $('set-size').textContent = settings.size;
+  if (place) restorePosition({...place,atTop:false});
+  if (save) try { localStorage.setItem('shelf-settings',JSON.stringify(settings)); } catch { /* Settings are optional. */ }
+}
+
+// Ask the browser not to clear the library when the device runs low on space.
+let persistenceAsked = false;
+function requestPersistence() {
+  if (persistenceAsked || !navigator.storage?.persist) return;
+  persistenceAsked = true;
+  navigator.storage.persisted().then(done => done || navigator.storage.persist()).catch(() => {}).finally(updateStorage);
+}
+async function updateStorage() {
+  if (!navigator.storage?.estimate) return;
+  try {
+    const {usage} = await navigator.storage.estimate();
+    const persisted = await navigator.storage.persisted?.().catch(() => false);
+    $('storage').textContent = records.size ? formatSize(usage || 0)+' stored'+(persisted ? ', protected from cleanup' : '') : '';
+  } catch { /* Storage details are optional. */ }
+}
+
+const unitName = item => ext(item.file.name) === 'cbz' ? 'Page' : 'Section';
+function renderContinue() {
+  const recent = [...records.values()].filter(item => item.kind === 'Books' && Number.isInteger(item.chapter))
+    .sort((a,b) => (b.lastRead || b.added) - (a.lastRead || a.added))[0];
+  const panel = $('continue');
+  panel.replaceChildren();
+  panel.hidden = !recent;
+  if (!recent) return;
+  const cover = tag('div',(ext(recent.file.name) || 'BOOK').toUpperCase());
+  cover.className = 'continue-cover';
+  cover.setAttribute('aria-hidden','true');
+  const coverSource = coverURL(recent);
+  if (coverSource) {
+    const image = tag('img');
+    image.alt = '';
+    image.src = coverSource;
+    cover.replaceChildren(image);
+  }
+  const copy = tag('div');
+  copy.className = 'continue-copy';
+  const label = tag('p','Continue reading');
+  label.id = 'continue-label';
+  const title = tag('h2',recent.title);
+  const section = recent.chapter + 1;
+  const unit = unitName(recent);
+  const sectionLabel = recent.sectionCount ? unit+' '+section+' of '+recent.sectionCount : unit+' '+section;
+  const percent = typeof recent.progress === 'number' ? Math.round(recent.progress * 100) : null;
+  const progressLabel = percent === null ? sectionLabel : percent+'% · '+sectionLabel;
+  const showName = recent.sectionName && recent.sectionName !== unit+' '+section;
+  const detail = tag('p',showName ? recent.sectionName+' · '+progressLabel : progressLabel);
+  copy.append(label,title,detail);
+  if (percent !== null || recent.sectionCount) {
+    const progress = tag('progress');
+    progress.max = 100;
+    progress.value = percent ?? Math.round((recent.chapter + (recent.position?.fraction ?? 0)) / recent.sectionCount * 100);
+    progress.setAttribute('aria-label','Reading progress');
+    copy.append(progress);
+  }
+  const resume = tag('button','Resume reading');
+  resume.className = 'primary';
+  resume.addEventListener('click',() => openFile(recent));
+  copy.append(resume);
+  panel.append(cover,copy);
+}
+function renderLibrary() {
+  renderContinue();
+  const query = $('search').value.trim().toLowerCase();
+  const filter = $('filter').value;
+  const filtered = [...records.values()].filter(item => (!filter || item.kind === filter) &&
+    [item.title,item.author,item.file.name].some(value => value?.toLowerCase().includes(query)))
+    .sort((a,b) => b.added - a.added);
+  $('count').textContent = records.size + (records.size === 1 ? ' file' : ' files');
+  const list = $('list');
+  list.replaceChildren();
+  list.className = filtered.length ? 'grid' : 'drop';
+  if (!filtered.length) {
+    const mark = tag('div',records.size ? '⌕' : '+');
+    mark.className = 'drop-mark';
+    mark.setAttribute('aria-hidden','true');
+    const label = tag('strong',records.size ? 'No matching files' : 'Drop files here');
+    const line = tag('p',records.size ? 'Try another search or filter.' : 'Or choose files from your device.');
+    list.append(mark,label,line);
+    const button = tag('button',records.size ? 'Clear filters' : 'Browse files');
+    button.addEventListener('click',() => {
+      if (!records.size) $('picker').click();
+      else {
+        $('search').value = '';
+        $('filter').value = '';
+        renderLibrary();
+      }
+    });
+    list.append(button);
+  }
+  for (const item of filtered) {
+    const card = tag('article');
+    card.className = 'card';
+    const open = tag('button');
+    open.className = 'card-open';
+    open.title = item.title;
+    const tile = tag('span',(ext(item.file.name) || 'FILE').toUpperCase());
+    tile.className = 'tile';
+    const tileSource = coverURL(item);
+    if (tileSource) {
+      const image = tag('img');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.src = tileSource;
+      tile.replaceChildren(image);
+    }
+    const title = tag('strong',item.title);
+    title.className = 'card-title';
+    open.append(tile,title);
+    open.addEventListener('click',() => openFile(item));
+    const meta = tag('div');
+    meta.className = 'card-meta';
+    const detail = tag('span',item.author || item.kind+' · '+formatSize(item.file.size));
+    detail.className = 'detail';
+    const remove = tag('button','×');
+    remove.className = 'remove';
+    remove.setAttribute('aria-label','Remove '+item.title);
+    remove.addEventListener('click',() => {
+      $('remove-message').textContent = 'Remove “'+item.title+'” from Shelf?';
+      const dialog = $('removal');
+      dialog.returnValue = '';
+      dialog.addEventListener('close',async () => {
+        if (dialog.returnValue !== 'remove') return;
+        try {
+          if (item.saved) await storage('readwrite',store => store.delete(item.id));
+          records.delete(item.id);
+          forgetCover(item.id);
+          renderLibrary();
+          updateStorage();
+        } catch { $('notice').textContent = 'Shelf could not remove this file from local storage.'; }
+      },{once:true});
+      dialog.showModal();
+    });
+    meta.append(detail,remove);
+    card.append(open,meta);
+    list.append(card);
+  }
+}
+const restored = storage('readonly',store => store.getAll()).then(items => {
+  for (const item of items) records.set(item.id,item);
+}).catch(() => {
+  $('notice').textContent = 'Local storage is unavailable. Files will be kept for this session.';
+}).finally(() => {
+  if ($('reader').hidden) showView(currentView);
+  updateStorage();
+});
+
+function queueImport(files) {
+  requestPersistence();
+  importQueue = importQueue.catch(() => {}).then(async () => {
+    await restored;
+    $('notice').textContent = 'Adding files…';
+    let latest, unsaved = 0;
+    for (const file of files) {
+      const id = JSON.stringify([file.name,file.size,file.lastModified]);
+      if (records.has(id)) {
+        latest = records.get(id);
+        continue;
+      }
+      const item = {id,file,kind:kind(file),title:basicName(file.name),added:Date.now(),saved:true};
+      if (item.kind === 'Books') {
+        try {
+          const metadata = await loadReadable(file);
+          item.title = metadata.title || item.title;
+          item.author = metadata.author;
+          item.cover = metadata.cover;
+        } catch { /* Keep the original file available when preview parsing fails. */ }
+      }
+      const imageMime = imageTypes[ext(file.name)];
+      const thumb = await thumbnail(item.cover || (imageMime && imageMime !== 'image/svg+xml' ? file.slice(0,file.size,imageMime) : null));
+      if (thumb) item.thumb = thumb;
+      try { await storage('readwrite',store => store.put(item)); }
+      catch { item.saved = false; unsaved++; }
+      records.set(id,item);
+      latest = item;
+    }
+    $('notice').textContent = unsaved ? 'Some files are available for this session only.' : '';
+    if ($('reader').hidden) showView(currentView);
+    updateStorage();
+    if (files.length === 1 && latest) await openFile(latest);
+  });
+}
+let chapterURLs = [];
+let readingBlocks = [];
+let positionTimer;
+const readingGuide = () => Math.max(32,$('bookmark-tools').getBoundingClientRect().height + 12);
+function readingPosition() {
+  if (!readingBlocks.length) return null;
+  const guide = readingGuide();
+  const block = readingBlocks.findIndex(node => node.getBoundingClientRect().bottom > guide);
+  const index = block < 0 ? readingBlocks.length-1 : block;
+  const bounds = readingBlocks[index].getBoundingClientRect();
+  const offset = Math.round(Math.min(1,Math.max(0,(guide-bounds.top)/Math.max(1,bounds.height)))*1000)/1000;
+  return {block:index,offset,atTop:window.scrollY === 0,fraction:(index+offset)/readingBlocks.length};
+}
+function restorePosition(position) {
+  if (position?.atTop) return;
+  const node = readingBlocks[position?.block];
+  if (!node) return;
+  const bounds = node.getBoundingClientRect();
+  window.scrollBy(0,bounds.top + bounds.height * (position.offset || 0) - readingGuide());
+}
+function saveReading(item) {
+  if (item.saved) storage('readwrite',store => store.put(item)).catch(() => {
+    $('bookmark-status').textContent = 'Shelf could not save the latest changes.';
+  });
+}
+function trackProgress(position) {
+  if (!active || !book || !position) return;
+  const atEnd = chapter === book.chapters.length-1 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  active.progress = atEnd ? 1 : bookProgress(book,chapter,position.fraction);
+  $('progress-label').textContent = Math.round(active.progress * 100)+'%';
+}
+function flushPosition() {
+  clearTimeout(positionTimer);
+  if (!active || !book || !readingBlocks.length) return;
+  const position = readingPosition();
+  if (active.position?.block === position.block && active.position?.offset === position.offset && active.position?.atTop === position.atTop) return;
+  active.position = position;
+  trackProgress(position);
+  saveReading(active);
+}
+function renderBookmarks() {
+  const list = $('bookmark-list');
+  list.replaceChildren();
+  const bookmarks = active?.bookmarks || [];
+  $('bookmark-open').textContent = bookmarks.length ? 'Bookmarks ('+bookmarks.length+')' : 'Bookmarks';
+  if (!bookmarks.length) list.append(tag('p','No bookmarks in this book yet.'));
+  for (const mark of bookmarks) {
+    const row = tag('div');
+    row.className = 'bookmark-row';
+    const jump = tag('button',mark.label);
+    jump.className = 'bookmark-jump';
+    jump.append(tag('small',mark.section));
+    jump.addEventListener('click',() => {
+      $('bookmark-dialog').close();
+      showChapter(mark.chapter,'',mark.position).then(() => $('paper').focus({preventScroll:true}));
+    });
+    const remove = tag('button','×');
+    remove.setAttribute('aria-label','Remove bookmark for '+mark.label);
+    remove.addEventListener('click',() => {
+      active.bookmarks = bookmarks.filter(entry => entry !== mark);
+      saveReading(active);
+      renderBookmarks();
+      ($('bookmark-list').querySelector('button') || $('bookmark-close')).focus();
+    });
+    row.append(jump,remove);
+    list.append(row);
+  }
+}
+async function showChapter(index,anchor = '',position = null) {
+  if (!book || index < 0 || index >= book.chapters.length) return;
+  const current = revision;
+  flushPosition();
+  readingBlocks = [];
+  $('bookmark-add').disabled = true;
+  $('bookmark-status').textContent = '';
+  const request = ++chapterRevision;
+  const selectedBook = book;
+  const urls = [];
+  chapter = index;
+  $('section').value = String(index);
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === selectedBook.chapters.length-1;
+  $('paper').replaceChildren(tag('p',selectedBook.comic ? 'Opening page…' : 'Opening section…'));
+  revoke(chapterURLs);
+  chapterURLs = [];
+  try {
+    const path = selectedBook.chapters[index];
+    const content = selectedBook.comic ? await renderPage(selectedBook,path,urls) : await renderChapter(selectedBook,path,urls,showChapter);
+    if (current !== revision || request !== chapterRevision) {
+      revoke(urls);
+      return;
+    }
+    chapterURLs = urls;
+    $('paper').replaceChildren(content);
+    await Promise.all([...content.querySelectorAll('img[src]')].map(image => image.decode().catch(() => {})));
+    if (current !== revision || request !== chapterRevision) return;
+    readingBlocks = [...content.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, pre, img, td, dt, dd')]
+      .filter(node => node.localName === 'img' ? !!node.getAttribute('src') : !!node.textContent.trim());
+    if (!readingBlocks.length) readingBlocks = [content];
+    window.scrollTo(0,0);
+    if (anchor) [...content.querySelectorAll('[data-anchor]')].find(node => node.dataset.anchor === anchor)?.scrollIntoView();
+    else restorePosition(position || (selectedBook.comic ? {block:0,offset:0} : null));
+    active.chapter = index;
+    active.position = readingPosition();
+    trackProgress(active.position);
+    active.sectionCount = selectedBook.chapters.length;
+    active.sectionName = selectedBook.names.get(selectedBook.chapters[index]);
+    active.lastRead = Date.now();
+    $('bookmark-add').disabled = false;
+    saveReading(active);
+  } catch {
+    revoke(urls);
+    if (current === revision && request === chapterRevision) $('paper').replaceChildren(tag('p','Shelf could not open this section. You can try another section.'));
+  }
+}
+function textControls(show) {
+  $('smaller').hidden = $('larger').hidden = !show;
+}
+async function openFile(item) {
+  flushPosition();
+  readingBlocks = [];
+  $('bookmark-status').textContent = '';
+  $('bookmark-tools').hidden = true;
+  $('display-open').hidden = false;
+  const current = ++revision;
+  chapterRevision++;
+  revoke(viewURLs);
+  revoke(chapterURLs);
+  viewURLs = [];
+  chapterURLs = [];
+  active = item;
+  book = null;
+  document.body.classList.add('reading-mode');
+  $('progress-label').textContent = '';
+  for (const view of ['today','discover','library']) $(view).hidden = true;
+  $('reader').hidden = false;
+  $('navigation').hidden = true;
+  textControls(false);
+  $('title').textContent = item.title;
+  $('download').href = objectURL(item.file.slice(0,item.file.size,'application/octet-stream'));
+  $('download').download = item.file.name;
+  const paper = $('paper');
+  paper.replaceChildren(tag('p','Opening file…'));
+  window.scrollTo(0,0);
+  const type = ext(item.file.name);
+  const urls = viewURLs;
+  const blobURL = mime => objectURL(item.file.slice(0,item.file.size,mime),urls);
+  let view;
+  try {
+    if (type === 'epub' || type === 'cbz') {
+      const opened = await loadReadable(item.file);
+      if (current !== revision) return;
+      book = opened;
+      $('section').replaceChildren(...book.chapters.map((path,index) => new Option(book.names.get(path) || 'Section '+(index+1),index)));
+      $('section').setAttribute('aria-label',book.comic ? 'Page' : 'Section');
+      $('navigation').hidden = false;
+      $('bookmark-tools').hidden = false;
+      $('display-open').hidden = true;
+      renderBookmarks();
+      textControls(!book.comic);
+      await showChapter(Math.min(item.chapter || 0,book.chapters.length-1),'',item.position);
+      return;
+    }
+    if (type === 'pdf') {
+      view = tag('iframe');
+      view.title = item.title;
+      view.src = blobURL('application/pdf');
+    } else if (Object.hasOwn(imageTypes,type)) {
+      view = tag('img');
+      view.className = 'preview-image';
+      view.alt = item.title;
+      view.src = blobURL(imageTypes[type]);
+      view.addEventListener('error',() => view.replaceWith(tag('p','Your browser could not display this image. Use Save a copy to open it elsewhere.')));
+    } else if (Object.hasOwn(mediaTypes,type)) {
+      const mime = mediaTypes[type];
+      const player = tag(mime.startsWith('video/') ? 'video' : 'audio');
+      player.controls = true;
+      player.preload = 'metadata';
+      const message = tag('p','Your browser could not play this format or codec. Use Save a copy to open it elsewhere.');
+      message.hidden = true;
+      player.addEventListener('error',() => { message.hidden = false; });
+      player.src = blobURL(mime);
+      view = tag('div');
+      view.append(player,message);
+    } else if (['docx','xlsx','pptx','odt','ods','odp'].includes(type)) {
+      view = await office(item.file,type);
+      if (current === revision) textControls(view.classList.contains('reading'));
+    } else if (type === 'md' || type === 'markdown') {
+      view = markdown(await item.file.text());
+      if (current === revision) textControls(true);
+    } else if (type === 'zip') {
+      const zip = await readZip(item.file);
+      if (current !== revision) return;
+      view = tag('div');
+      const entries = tag('ul');
+      for (const [path,entry] of zip.entries) {
+        if (path.endsWith('/')) continue;
+        const row = tag('li');
+        const button = tag('button',path+' · '+formatSize(entry.size));
+        button.title = 'Save archive entry';
+        button.addEventListener('click',async () => {
+          try {
+            const bytes = await zip.read(path);
+            if (current !== revision) return;
+            const link = tag('a');
+            link.href = objectURL(new Blob([bytes],{type:'application/octet-stream'}),urls);
+            link.download = path.split('/').pop();
+            link.click();
+          } catch (error) {
+            row.append(tag('span',' '+error.message));
+          }
+        });
+        row.append(button);
+        entries.append(row);
+      }
+      view.append(tag('h2','Archive contents'),entries);
+    } else if (textTypes.has(type) || item.file.type.startsWith('text/')) {
+      const value = await item.file.text();
+      if (type === 'csv' || type === 'tsv') view = table(csvRows(value,type === 'csv' ? ',' : '\t'));
+      else {
+        view = tag('article');
+        view.className = 'reading';
+        view.append(tag('pre',value));
+        if (current === revision) textControls(true);
+      }
+    } else {
+      view = tag('div');
+      view.append(tag('h2','File details'),tag('p',item.file.name+' · '+formatSize(item.file.size)),tag('p','A preview is unavailable for this format. Use Save a copy to open it in another app.'));
+    }
+  } catch (error) {
+    view = tag('div');
+    view.append(tag('h2','Preview unavailable'),tag('p',error.message),tag('p','The original file is available through Save a copy.'));
+  }
+  if (current === revision) paper.replaceChildren(view);
+}
+window.addEventListener('scroll',() => {
+  if (!readingBlocks.length || !book) return;
+  clearTimeout(positionTimer);
+  positionTimer = setTimeout(flushPosition,200);
+},{passive:true});
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) flushPosition();
+});
+window.addEventListener('pagehide',flushPosition);
+$('bookmark-add').addEventListener('click',() => {
+  const position = readingPosition();
+  if (!active || !book || !position) return;
+  const bookmarks = active.bookmarks ||= [];
+  const existing = bookmarks.find(mark => mark.chapter === chapter && mark.position.block === position.block);
+  if (existing) {
+    $('bookmark-status').textContent = 'This spot is already bookmarked.';
+    return;
+  }
+  const text = readingBlocks[position.block].textContent.trim().replace(/\s+/g,' ');
+  const section = active.sectionName || 'Section '+(chapter+1);
+  const label = text.length > 85 ? text.slice(0,82)+'…' : text || section;
+  bookmarks.push({chapter,position,label,section});
+  saveReading(active);
+  renderBookmarks();
+  $('bookmark-status').textContent = active.saved ? 'Bookmark saved.' : 'Bookmark added for this session.';
+});
+$('bookmark-open').addEventListener('click',() => {
+  renderBookmarks();
+  $('bookmark-dialog').showModal();
+});
+$('bookmark-close').addEventListener('click',() => $('bookmark-dialog').close());
+$('home').addEventListener('click',() => showView('today'));
+for (const id of ['back','back-sticky']) $(id).addEventListener('click',() => showView(lastView));
+for (const button of document.querySelectorAll('.import')) button.addEventListener('click',() => $('picker').click());
+$('picker').addEventListener('change',event => {
+  const files = Array.from(event.target.files);
+  event.target.value = '';
+  if (files.length) queueImport(files);
+});
+$('search').addEventListener('input',renderLibrary);
+$('filter').addEventListener('change',renderLibrary);
+$('section').addEventListener('change',event => showChapter(Number(event.target.value)));
+$('prev').addEventListener('click',() => showChapter(chapter-1));
+$('next').addEventListener('click',() => showChapter(chapter+1));
+for (const [id,direction] of [['larger',2],['smaller',-2],['set-larger',2],['set-smaller',-2]]) $(id).addEventListener('click',() => {
+  settings.size = Math.min(36,Math.max(14,settings.size+direction));
+  applySettings();
+});
+for (const [id,key] of [['set-theme','theme'],['set-font','font'],['set-spacing','spacing'],['set-width','width']]) $(id).addEventListener('change',event => {
+  settings[key] = event.target.value;
+  applySettings();
+});
+for (const button of document.querySelectorAll('.display-open')) button.addEventListener('click',() => $('display-dialog').showModal());
+$('display-close').addEventListener('click',() => $('display-dialog').close());
+for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click',event => {
+  if (event.target !== dialog || dialog.id === 'removal') return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+});
+let swipe = null;
+$('paper').addEventListener('touchstart',event => {
+  swipe = event.touches.length === 1 ? {x:event.touches[0].clientX,y:event.touches[0].clientY} : null;
+},{passive:true});
+$('paper').addEventListener('touchend',event => {
+  if (!swipe || !book?.comic) return;
+  const dx = event.changedTouches[0].clientX - swipe.x;
+  const dy = event.changedTouches[0].clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) showChapter(chapter + (dx < 0 ? 1 : -1));
+},{passive:true});
+applySettings(false);
+document.addEventListener('keydown',event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !book || event.target.closest('button, select, input, a, dialog')) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showChapter(chapter+(event.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+window.addEventListener('dragover',event => {
+  if (!Array.from(event.dataTransfer.types).includes('Files')) return;
+  event.preventDefault();
+  (!$('reader').hidden ? $('paper') : $('library').hidden ? $(currentView) : $('list')).classList.add('drag');
+});
+window.addEventListener('dragleave',event => {
+  if (!event.relatedTarget) document.querySelectorAll('.drag').forEach(node => node.classList.remove('drag'));
+});
+window.addEventListener('drop',event => {
+  event.preventDefault();
+  document.querySelectorAll('.drag').forEach(node => node.classList.remove('drag'));
+  const files = Array.from(event.dataTransfer.files);
+  if (files.length) queueImport(files);
+});
+
+// ---------- Views ----------
+let currentView = 'today', lastView = 'today';
+function leaveReader() {
+  if ($('reader').hidden) return;
+  flushPosition();
+  revision++;
+  chapterRevision++;
+  active = null;
+  book = null;
+  revoke(viewURLs);
+  viewURLs = [];
+  revoke(chapterURLs);
+  chapterURLs = [];
+  readingBlocks = [];
+  hideDefine();
+  $('paper').replaceChildren();
+  $('download').removeAttribute('href');
+  document.body.classList.remove('reading-mode');
+  $('reader').hidden = true;
+}
+function showView(name = lastView) {
+  leaveReader();
+  currentView = lastView = name;
+  for (const view of ['today','discover','library']) $(view).hidden = view !== name;
+  for (const tab of document.querySelectorAll('.tabs button')) {
+    if (tab.dataset.view === name) tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  }
+  if (name === 'today') renderToday();
+  if (name === 'discover') renderDiscover();
+  if (name === 'library') renderLibrary();
+  renderHabitBadges();
+  window.scrollTo(0,0);
+}
+for (const tab of document.querySelectorAll('.tabs button')) tab.addEventListener('click',() => showView(tab.dataset.view));
+for (const link of document.querySelectorAll('[data-go]')) link.addEventListener('click',() => showView(link.dataset.go));
+
+// ---------- Habit: goal, streak, reading time ----------
+const dayKey = (date = new Date()) => date.toLocaleDateString('en-CA');
+let habit = {goal:10,days:{},words:[],quiz:{run:0,best:0},celebrated:''};
+try { Object.assign(habit,JSON.parse(localStorage.getItem('shelf-habit') || '{}')); } catch { /* Habit data is optional. */ }
+const saveHabit = () => { try { localStorage.setItem('shelf-habit',JSON.stringify(habit)); } catch { /* Habit data is optional. */ } };
+const secondsOn = key => habit.days[key] || 0;
+const metGoal = key => secondsOn(key) >= habit.goal * 60;
+function streak() {
+  const date = new Date();
+  if (!metGoal(dayKey(date))) date.setDate(date.getDate() - 1);
+  let count = 0;
+  while (metGoal(dayKey(date))) { count++; date.setDate(date.getDate() - 1); }
+  return count;
+}
+let lastActivity = Date.now();
+for (const type of ['scroll','keydown','pointerdown','touchstart','wheel']) window.addEventListener(type,() => { lastActivity = Date.now(); },{passive:true});
+setInterval(() => {
+  if ($('reader').hidden || document.hidden) return;
+  const media = $('paper').querySelector('video, audio');
+  const engaged = Date.now() - lastActivity < 120000 || document.activeElement?.localName === 'iframe' || (media && !media.paused);
+  if (!engaged) return;
+  const key = dayKey();
+  const before = metGoal(key);
+  habit.days[key] = secondsOn(key) + 5;
+  if (!before && metGoal(key) && habit.celebrated !== key) {
+    habit.celebrated = key;
+    const days = streak();
+    celebrate('🎉 Daily goal done! '+(days > 1 ? '🔥 '+days+'-day streak.' : 'Streak started. 🔥'));
+  }
+  saveHabit();
+  renderHabitBadges();
+},5000);
+function celebrate(message) {
+  const toast = $('celebrate');
+  toast.textContent = '';
+  void toast.offsetWidth;
+  toast.textContent = message;
+  clearTimeout(celebrate.timer);
+  celebrate.timer = setTimeout(() => { toast.textContent = ''; },4200);
+}
+function renderHabitBadges() {
+  const days = streak();
+  $('streak-pill').textContent = days ? '🔥 '+days : '';
+  $('streak-pill').title = days ? days+'-day reading streak' : '';
+}
+const goalNames = [[5,'Snack','A page or two. Zero pressure.'],[10,'Chill','The sweet spot for most people.'],[15,'Focused','A proper chapter a day.'],[30,'Deep dive','For when you are locked in.']];
+$('goal-button').addEventListener('click',() => {
+  const box = $('goal-options');
+  box.replaceChildren(...goalNames.map(([minutes,name,line]) => {
+    const option = tag('button');
+    option.setAttribute('aria-pressed',String(habit.goal === minutes));
+    const label = tag('span');
+    label.append(tag('strong',name+' · '+minutes+' min'),tag('br'),tag('small',line));
+    option.append(label);
+    option.addEventListener('click',() => {
+      habit.goal = minutes;
+      saveHabit();
+      $('goal-dialog').close();
+      renderToday();
+    });
+    return option;
+  }));
+  $('goal-dialog').showModal();
+});
+for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click',() => button.closest('dialog').close());
+
+// ---------- Today ----------
+const svgNS = 'http://www.w3.org/2000/svg';
+function ring(fraction) {
+  const svg = document.createElementNS(svgNS,'svg');
+  svg.setAttribute('viewBox','0 0 120 120');
+  for (const [stroke,value] of [['#2b3122',1],['var(--accent)',fraction]]) {
+    const circle = document.createElementNS(svgNS,'circle');
+    circle.setAttribute('cx','60'); circle.setAttribute('cy','60'); circle.setAttribute('r','52');
+    circle.setAttribute('fill','none'); circle.setAttribute('stroke',stroke); circle.setAttribute('stroke-width','10');
+    circle.setAttribute('stroke-linecap','round');
+    circle.setAttribute('stroke-dasharray',(326.7 * value)+' 400');
+    if (value === 0) circle.setAttribute('stroke-opacity','0');
+    svg.append(circle);
+  }
+  return svg;
+}
+const dayOfYear = () => Math.floor((Date.now() - new Date(new Date().getFullYear(),0,0)) / 86400000);
+function renderToday() {
+  const hour = new Date().getHours();
+  $('greeting').textContent = hour < 12 ? 'Good morning ☀️' : hour < 17 ? 'Good afternoon 👋' : 'Good evening 🌙';
+  const minutes = Math.floor(secondsOn(dayKey()) / 60);
+  const done = metGoal(dayKey());
+  const days = streak();
+  $('today-headline').textContent = done ? 'Goal smashed. Proud of you.' : minutes ? 'You are '+(habit.goal - minutes)+' min from today\'s goal.' : 'Your brain snack is ready.';
+  $('today-sub').textContent = done ? (days > 1 ? days+' days in a row. Keep the fire going tomorrow 🔥' : 'Day 1 of your streak. Come back tomorrow to keep it going 🔥') : days ? '🔥 '+days+'-day streak. Read a little today to keep it.' : 'A few minutes of reading a day beats an hour of scrolling.';
+  $('goal-button').textContent = 'Daily goal: '+habit.goal+' min';
+  const label = tag('div');
+  label.className = 'ring-label';
+  label.append(tag('strong',String(Math.min(minutes,999))),tag('span','of '+habit.goal+' min today'));
+  $('ring').replaceChildren(ring(Math.min(1,secondsOn(dayKey()) / (habit.goal * 60))),label);
+  const week = $('week');
+  week.replaceChildren();
+  const start = new Date();
+  start.setDate(start.getDate() - 6);
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(start);
+    date.setDate(start.getDate() + i);
+    const key = dayKey(date);
+    const cell = tag('div');
+    cell.className = 'day'+(metGoal(key) ? ' done' : '')+(i === 6 ? ' today' : '');
+    cell.append(tag('i',metGoal(key) ? '✓' : ''),date.toLocaleDateString(undefined,{weekday:'narrow'}));
+    cell.title = key+': '+Math.floor(secondsOn(key) / 60)+' min';
+    week.append(cell);
+  }
+  const recent = [...records.values()].filter(item => item.kind === 'Books' && Number.isInteger(item.chapter)).sort((a,b) => (b.lastRead || b.added) - (a.lastRead || a.added))[0];
+  $('today-read').textContent = recent ? 'Keep reading' : 'Find a book';
+  renderContinue();
+  renderFacts();
+  renderWow();
+  renderQuiz();
+  renderBank();
+  renderPicks();
+}
+$('today-read').addEventListener('click',() => {
+  const recent = [...records.values()].filter(item => item.kind === 'Books' && Number.isInteger(item.chapter)).sort((a,b) => (b.lastRead || b.added) - (a.lastRead || a.added))[0];
+  if (recent) openFile(recent); else showView('discover');
+});
+
+// History facts: Wikipedia "On this day", with an offline fallback.
+let liveFacts = null;
+const heavyNews = /\b(kill|killed|killing|dead|deaths?|died|dies|massacre|bomb|bombing|terror|attack|shooting|murder|crash|earthquake|fire|genocide|execut|assassinat|suicide|hostage|explosion|sinks|sank|casualt|wounded|injur|rape|abuse|famine|epidemic|plague)/i;
+async function loadLiveFacts() {
+  const key = dayKey();
+  try {
+    const cached = JSON.parse(localStorage.getItem('shelf-facts') || 'null');
+    if (cached?.key === key) return cached.items;
+  } catch { /* Cache is optional. */ }
+  const now = new Date();
+  const month = String(now.getMonth()+1).padStart(2,'0'), day = String(now.getDate()).padStart(2,'0');
+  const response = await fetch('https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/'+month+'/'+day,{signal:AbortSignal.timeout(12000)});
+  if (!response.ok) throw Error('Feed unavailable');
+  const data = await response.json();
+  const thisYear = now.getFullYear();
+  const items = (data.selected || []).filter(event => Number.isInteger(event.year) && event.year <= thisYear - 15 && !heavyNews.test(event.text)).map(event => {
+    const page = (event.pages || []).find(entry => entry.thumbnail) || (event.pages || [])[0] || {};
+    return {year:event.year,text:event.text,image:page.thumbnail?.source || '',link:page.content_urls?.desktop?.page || '',topic:(page.titles?.normalized || page.title || '').replace(/_/g,' ')};
+  }).filter(item => item.text && item.text.length < 400).slice(0,10);
+  try { localStorage.setItem('shelf-facts',JSON.stringify({key,items})); } catch { /* Cache is optional. */ }
+  return items;
+}
+const yearLabel = year => year < 0 ? -year+' BC' : String(year);
+const yearsAgo = year => new Date().getFullYear() - year;
+function offlineFacts() {
+  const start = dayOfYear() % FACTS.length;
+  return [...FACTS.slice(start),...FACTS.slice(0,start)].slice(0,8).map(([year,text,emoji]) => ({year,text,emoji,offline:true}));
+}
+function factCard(fact) {
+  const card = tag('article');
+  card.className = 'fact';
+  const image = tag('div',fact.image ? '' : fact.emoji || '🕰️');
+  image.className = 'fact-img';
+  if (fact.image && /^https:\/\/upload\.wikimedia\.org\//.test(fact.image)) image.style.backgroundImage = 'url("'+fact.image.replace(/"/g,'')+'")';
+  const body = tag('div');
+  body.className = 'fact-body';
+  const year = tag('div');
+  year.className = 'fact-year';
+  const badge = tag('span',yearLabel(fact.year));
+  badge.className = 'badge';
+  year.append(badge,tag('small',yearsAgo(fact.year).toLocaleString()+' years ago'+(fact.offline ? '' : ' today')));
+  body.append(year,tag('p',fact.text));
+  const more = tag('div');
+  more.className = 'more';
+  if (fact.link) {
+    const link = tag('a','Rabbit hole →');
+    link.className = 'button';
+    link.href = fact.link;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    more.append(link);
+  }
+  const related = relatedBook(fact.text + ' ' + (fact.topic || ''));
+  if (related) {
+    const read = tag('button','📖 Read: '+related[1].split(':')[0]);
+    read.addEventListener('click',() => openSheet(related));
+    more.append(read);
+  }
+  if (more.childNodes.length) body.append(more);
+  card.append(image,body);
+  return card;
+}
+const relatedRules = [[/\b(rome|roman|caesar|gaul)\b/i,'julius-caesar'],[/\b(athens|sparta|peloponnes)\b/i,'thucydides'],[/\bpirat/i,'captain-charles-johnson'],[/\b(antarctic|shackleton|endurance)\b/i,'ernest-shackleton'],[/\b(slave|slavery|abolition|equiano)\b/i,'olaudah-equiano'],[/\b(french revolution|bastille)\b/i,'charles-dickens'],[/\b(russian revolution|bolshevik|lenin)\b/i,'john-reed'],[/\b(darwin|evolution|galápagos|galapagos)\b/i,'charles-darwin/the-origin'],[/\b(world war i|first world war|western front|somme)\b/i,'ernst-junger'],[/\b(arab revolt|ottoman)\b/i,'t-e-lawrence'],[/\b(gutenberg|printing)\b/i,'charles-dickens/a-tale'],[/\b(constitution of the united states|founding fathers|hamilton)\b/i,'alexander-hamilton'],[/\b(troy|trojan|homer)\b/i,'homer/the-iliad'],[/\b(napoleon)\b/i,'alexandre-dumas/the-count']];
+function relatedBook(text) {
+  const rule = relatedRules.find(([pattern]) => pattern.test(text));
+  return rule ? CATALOG.find(entry => entry[0].startsWith(rule[1])) : null;
+}
+let factsRequested = false;
+function renderFacts() {
+  const row = $('facts');
+  const facts = liveFacts?.length ? liveFacts : offlineFacts();
+  $('facts-source').textContent = liveFacts?.length ? 'From Wikipedia · swipe →' : 'Swipe →';
+  row.replaceChildren(...facts.map(factCard));
+  if (!factsRequested) {
+    factsRequested = true;
+    loadLiveFacts().then(items => {
+      liveFacts = items;
+      if (currentView === 'today' && $('reader').hidden) { renderFacts(); if (!quizState) renderQuiz(); }
+    }).catch(() => {});
+  }
+}
+
+// Expression of the day, with the backstory hidden until tapped.
+let wowOffset = 0;
+function renderWow() {
+  const [term,kind,meaning,origin,example,bookPath] = WOW[(dayOfYear() + wowOffset) % WOW.length];
+  const box = $('wow');
+  const eyebrow = tag('p',kind === 'Word' ? 'Word origin of the day' : 'Expression of the day');
+  eyebrow.className = 'eyebrow';
+  const story = tag('div');
+  story.className = 'reveal';
+  story.hidden = true;
+  story.append(tag('p',origin));
+  const use = tag('p');
+  use.append(tag('strong','Use it like: '),tag('em',example));
+  story.append(use);
+  const actions = tag('div');
+  actions.className = 'row-actions';
+  const reveal = tag('button','🤯 Where does it come from?');
+  reveal.className = 'primary';
+  reveal.addEventListener('click',() => {
+    story.hidden = false;
+    reveal.replaceWith(save);
+  });
+  const saved = habit.words.some(word => word.term === term);
+  const save = tag('button',saved ? '✓ In your word bank' : '+ Save to word bank');
+  save.disabled = saved;
+  save.addEventListener('click',() => {
+    addWord({term,kind,meaning,origin,context:example});
+    save.textContent = '✓ Saved';
+    save.disabled = true;
+    renderBank();
+  });
+  const next = tag('button','Another one');
+  next.addEventListener('click',() => { wowOffset++; renderWow(); });
+  actions.append(reveal,next);
+  if (bookPath) {
+    const entry = CATALOG.find(item => item[0] === bookPath);
+    if (entry) {
+      const read = tag('button','📖 Read the source');
+      read.addEventListener('click',() => openSheet(entry));
+      actions.append(read);
+    }
+  }
+  box.replaceChildren(eyebrow,tag('h3',term),tag('p',meaning),story,actions);
+}
+
+// Word bank with simple spaced repetition.
+const reviewGaps = [0,1,3,7,16,35];
+function addWord(word) {
+  if (habit.words.some(entry => entry.term.toLowerCase() === word.term.toLowerCase())) return;
+  habit.words.push({...word,added:Date.now(),box:0,due:Date.now()});
+  saveHabit();
+}
+const dueWords = () => habit.words.filter(word => word.due <= Date.now());
+function renderBank() {
+  const box = $('bank');
+  const copy = tag('div');
+  const total = habit.words.length, due = dueWords().length;
+  copy.append(tag('h3','🧠 Your word bank'),tag('p',total ? total+' saved · '+(due ? due+' ready to review' : 'all caught up ✨') : 'Save expressions here, or select any word while reading to look it up and keep it.'));
+  const review = tag('button',due ? 'Review '+due+' now' : 'Practise anyway');
+  review.className = due ? 'primary' : '';
+  review.disabled = !total;
+  review.addEventListener('click',() => openCards());
+  box.replaceChildren(copy,review);
+}
+function openCards() {
+  const dialog = $('cards-dialog');
+  let queue = dueWords();
+  if (!queue.length) queue = [...habit.words].sort(() => Math.random() - .5).slice(0,10);
+  let index = 0, known = 0;
+  const show = () => {
+    const head = tag('div');
+    head.className = 'bookmark-head';
+    const close = tag('button','Close');
+    close.addEventListener('click',() => { dialog.close(); renderBank(); });
+    head.append(tag('h2',index < queue.length ? 'Card '+(index+1)+' of '+queue.length : 'Done!'),close);
+    if (index >= queue.length) {
+      const flash = tag('div');
+      flash.className = 'flash';
+      flash.append(tag('h3',known === queue.length ? '💯' : '💪'),tag('p','You knew '+known+' of '+queue.length+'. Words stick when you see them again, so they will come back at the right time.'));
+      dialog.replaceChildren(head,flash);
+      return;
+    }
+    const word = queue[index];
+    const flash = tag('div');
+    flash.className = 'flash';
+    flash.append(tag('small',word.kind || 'Word'),tag('h3',word.term));
+    const back = tag('div');
+    back.hidden = true;
+    back.append(tag('p',word.meaning || ''));
+    if (word.context) { const context = tag('p'); context.append(tag('em','“'+word.context+'”')); back.append(context); }
+    flash.append(back);
+    const actions = tag('div');
+    actions.className = 'row-actions';
+    actions.style.justifyContent = 'center';
+    const flip = tag('button','Show meaning');
+    flip.className = 'primary';
+    const answer = good => {
+      word.box = good ? Math.min(reviewGaps.length - 1,(word.box || 0) + 1) : 0;
+      word.due = Date.now() + (good ? reviewGaps[word.box] * 86400000 : 10 * 60000);
+      if (good) known++;
+      saveHabit();
+      index++;
+      show();
+    };
+    flip.addEventListener('click',() => {
+      back.hidden = false;
+      const again = tag('button','😅 Still learning');
+      again.addEventListener('click',() => answer(false));
+      const got = tag('button','😎 Knew it');
+      got.className = 'primary';
+      got.addEventListener('click',() => answer(true));
+      actions.replaceChildren(again,got);
+      got.focus();
+    });
+    actions.append(flip);
+    dialog.replaceChildren(head,flash,actions);
+    flip.focus();
+  };
+  show();
+  dialog.showModal();
+}
+
+// Guess the year.
+let quizState = null;
+function newQuestion() {
+  const pool = [...(liveFacts || []),...FACTS.map(([year,text]) => ({year,text}))];
+  const used = new Set(quizState?.used || []);
+  const options = pool.filter(item => !used.has(item.text));
+  const fact = (options.length ? options : pool)[Math.floor(Math.random() * (options.length || pool.length))];
+  const span = Math.abs(fact.year) > 1500 ? 60 : 300;
+  const choices = new Set([fact.year]);
+  const latest = new Date().getFullYear() - 1;
+  while (choices.size < 3) {
+    let guess = fact.year + Math.round((Math.random() * 2 - 1) * span);
+    if (guess === 0 || guess > latest || Math.sign(guess) !== Math.sign(fact.year)) continue;
+    if ([...choices].every(year => Math.abs(year - guess) >= Math.max(4,span / 8))) choices.add(guess);
+  }
+  const masked = fact.text.replace(new RegExp('\\b'+Math.abs(fact.year)+'(\\s?BC)?\\b','g'),'____');
+  quizState = {fact,masked,choices:[...choices].sort((a,b) => a - b),answered:null,used:[...used,fact.text].slice(-30)};
+}
+function renderQuiz() {
+  if (!quizState) newQuestion();
+  const {masked,choices,answered,fact} = quizState;
+  const box = $('quiz');
+  const eyebrow = tag('p','Guess the year'+(habit.quiz.run > 1 ? ' · 🔥 '+habit.quiz.run+' in a row' : ''));
+  eyebrow.className = 'eyebrow';
+  const list = tag('div');
+  list.className = 'quiz-options';
+  for (const year of choices) {
+    const option = tag('button',yearLabel(year));
+    option.disabled = answered !== null;
+    if (answered !== null) {
+      if (year === fact.year) option.className = 'right';
+      else if (year === answered) option.className = 'wrong';
+    }
+    option.addEventListener('click',() => {
+      quizState.answered = year;
+      const right = year === fact.year;
+      habit.quiz.run = right ? habit.quiz.run + 1 : 0;
+      habit.quiz.best = Math.max(habit.quiz.best,habit.quiz.run);
+      saveHabit();
+      renderQuiz();
+    });
+    list.append(option);
+  }
+  const parts = [eyebrow,(() => { const text = tag('p',answered === null ? masked : fact.text); text.className = 'quiz-text'; return text; })(),list];
+  if (answered !== null) {
+    const right = answered === fact.year;
+    parts.push(tag('p',right ? (habit.quiz.run >= 3 ? '🧠 Big brain. '+habit.quiz.run+' in a row!' : '✅ Correct! You know your history.') : '❌ Not quite. It was '+yearLabel(fact.year)+'. Now you know.'));
+    const next = tag('button','Next question →');
+    next.className = 'primary';
+    next.addEventListener('click',() => { newQuestion(); renderQuiz(); });
+    parts.push(next);
+  }
+  box.replaceChildren(...parts);
+}
+
+// ---------- Discover ----------
+const SE = 'https://standardebooks.org';
+const bookFile = entry => entry[7] || entry[0].split('/').join('_')+'.epub';
+const coverSrc = entry => SE+'/images/covers/'+entry[0].split('/').slice(0,2).join('_')+'/'+entry[4]+'/cover.jpg';
+const readTime = words => {
+  const minutes = Math.round(words / 230);
+  if (minutes < 60) return minutes+' min read';
+  const hours = Math.round(minutes / 60);
+  return hours > 40 ? hours+' hr epic' : hours+' hr read';
+};
+const owned = entry => [...records.values()].find(item => item.file.name === bookFile(entry));
+function bookCard(entry) {
+  const card = tag('button');
+  card.className = 'book';
+  const cover = tag('span');
+  cover.className = 'cover';
+  const image = tag('img');
+  image.alt = '';
+  image.loading = 'lazy';
+  image.src = coverSrc(entry);
+  image.addEventListener('error',() => { cover.textContent = ''; cover.style.cssText = 'display:grid;place-items:center;padding:10px;text-align:center;font:16px Georgia,serif;color:var(--accent)'; cover.textContent = entry[1]; });
+  cover.append(image);
+  const meta = tag('small',owned(entry) ? '✓ In your library' : readTime(entry[3]));
+  if (owned(entry)) meta.className = 'owned';
+  card.append(cover,tag('strong',entry[1]),tag('small',entry[2]),meta);
+  card.addEventListener('click',() => openSheet(entry));
+  return card;
+}
+const shelfBooks = id => id === 'quick' ? CATALOG.filter(entry => entry[3] < 41000).sort((a,b) => a[3] - b[3]) : CATALOG.filter(entry => entry[5] === id);
+let activeShelf = '';
+function renderDiscover() {
+  const chips = $('chips');
+  chips.replaceChildren(...[['','✨ All'],...SHELVES.map(([id,title]) => [id,title])].map(([id,title]) => {
+    const chip = tag('button',title);
+    chip.setAttribute('aria-pressed',String(activeShelf === id));
+    chip.addEventListener('click',() => { activeShelf = id; $('discover-search').value = ''; renderDiscover(); });
+    return chip;
+  }));
+  const query = $('discover-search').value.trim().toLowerCase();
+  const shelves = $('shelves');
+  shelves.replaceChildren();
+  if (query) {
+    const words = query.split(/\s+/);
+    const found = CATALOG.filter(entry => words.every(word => [entry[1],entry[2],entry[6],SHELVES.find(shelf => shelf[0] === entry[5])?.[1]].join(' ').toLowerCase().includes(word)));
+    const head = tag('div');
+    head.className = 'section-head';
+    head.append(tag('h2',found.length ? found.length+' match'+(found.length === 1 ? '' : 'es') : 'Nothing here yet'));
+    const grid = tag('div');
+    grid.className = 'result-grid';
+    grid.append(...found.map(bookCard));
+    shelves.append(head,grid);
+    if (!found.length) shelves.append(tag('p','Try a different word, or search Project Gutenberg using the link below and drag the file into Shelf.'));
+    return;
+  }
+  for (const [id,title,line] of SHELVES) {
+    if (activeShelf && activeShelf !== id) continue;
+    const books = shelfBooks(id);
+    const head = tag('div');
+    head.className = 'section-head';
+    head.append(tag('h2',title));
+    const sub = tag('p',line);
+    sub.className = 'shelf-sub';
+    const row = tag('div');
+    row.className = activeShelf ? 'result-grid' : 'book-row';
+    row.append(...books.map(bookCard));
+    shelves.append(head,sub,row);
+  }
+}
+$('discover-search').addEventListener('input',() => { activeShelf = ''; renderDiscover(); });
+function renderPicks() {
+  const shelf = SHELVES[dayOfYear() % SHELVES.length];
+  $('picks-title').textContent = 'Today\'s pick: '+shelf[1];
+  $('picks').replaceChildren(...shelfBooks(shelf[0]).map(bookCard));
+}
+function openSheet(entry) {
+  const dialog = $('book-dialog');
+  const inner = tag('div');
+  inner.className = 'sheet-inner';
+  const cover = tag('div');
+  cover.className = 'sheet-cover';
+  const image = tag('img');
+  image.alt = '';
+  image.src = coverSrc(entry);
+  cover.append(image);
+  const copy = tag('div');
+  const shelf = SHELVES.find(item => item[0] === entry[5]);
+  const meta = tag('div');
+  meta.className = 'sheet-meta';
+  for (const text of [readTime(entry[3]),entry[3].toLocaleString()+' words',shelf?.[1]]) if (text) { const badge = tag('span',text); badge.className = 'badge'; meta.append(badge); }
+  const status = tag('p');
+  status.className = 'sheet-status';
+  status.setAttribute('role','status');
+  const actions = tag('div');
+  actions.className = 'row-actions';
+  const existing = owned(entry);
+  const get = tag('button',existing ? '📖 Read now' : '⬇ Get it free');
+  get.className = 'primary';
+  get.addEventListener('click',async () => {
+    const have = owned(entry);
+    if (have) { dialog.close(); openFile(have); return; }
+    get.disabled = true;
+    status.textContent = 'Downloading…';
+    try {
+      const response = await fetch(SE+'/ebooks/'+entry[0]+'/downloads/'+bookFile(entry)+'?source=download',{signal:AbortSignal.timeout(90000)});
+      if (!response.ok) throw Error('HTTP '+response.status);
+      const blob = await response.blob();
+      const head = new Uint8Array(await blob.slice(0,2).arrayBuffer());
+      if (head[0] !== 0x50 || head[1] !== 0x4b) throw Error('Not an EPUB');
+      status.textContent = 'Got it! Opening…';
+      dialog.close();
+      queueImport([new File([blob],bookFile(entry),{type:'application/epub+zip',lastModified:0})]);
+    } catch {
+      get.disabled = false;
+      status.replaceChildren('Download did not work (check your connection). ');
+      const link = tag('a','Open on Standard Ebooks');
+      link.href = SE+'/ebooks/'+entry[0];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      status.append(link,' and drag the file into Shelf.');
+    }
+  });
+  const close = tag('button','Close');
+  close.addEventListener('click',() => dialog.close());
+  actions.append(get,close);
+  const hook = tag('p',entry[6]);
+  hook.className = 'hook';
+  const note = tag('p','Free and legal: public domain, from Standard Ebooks. Saved to your device, readable offline.');
+  note.className = 'sheet-note';
+  copy.append(tag('h2',entry[1]),tag('p',entry[2]),meta,hook,actions,status,note);
+  copy.querySelector('h2').id = 'sheet-title';
+  inner.append(cover,copy);
+  dialog.replaceChildren(inner);
+  dialog.showModal();
+}
+
+// ---------- Look up a word while reading ----------
+let defineWord = '';
+function hideDefine() { $('define').hidden = true; defineWord = ''; }
+async function lookUp(word) {
+  for (const variant of [...new Set([word.toLowerCase(),word])]) {
+    const response = await fetch('https://en.wiktionary.org/api/rest_v1/page/definition/'+encodeURIComponent(variant),{signal:AbortSignal.timeout(10000)});
+    if (response.status === 404) continue;
+    if (!response.ok) throw Error('Lookup failed');
+    const data = await response.json();
+    const plain = html => new DOMParser().parseFromString(html,'text/html').body.textContent.trim();
+    const senses = [];
+    for (const part of data.en || []) for (const sense of part.definitions || []) {
+      const text = plain(sense.definition || '');
+      if (text) senses.push([part.partOfSpeech,text]);
+    }
+    if (senses.length) return senses.slice(0,3);
+  }
+  return [];
+}
+function contextFor(word,node) {
+  const text = (node?.closest('p, li, blockquote, td, dd')?.textContent || '').replace(/\s+/g,' ').trim();
+  const sentence = text.split(/(?<=[.!?])\s+/).find(part => part.toLowerCase().includes(word.toLowerCase())) || '';
+  return sentence.length > 180 ? sentence.slice(0,177)+'…' : sentence;
+}
+function checkSelection() {
+  const selection = window.getSelection();
+  const word = selection?.toString().trim().replace(/[’']s$/,'');
+  if (!word || !/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ’'-]{1,29}$/.test(word) || !selection.rangeCount) return;
+  const range = selection.getRangeAt(0);
+  if (!$('paper').contains(range.commonAncestorContainer)) return;
+  if (word === defineWord && !$('define').hidden) return;
+  defineWord = word;
+  const rect = range.getBoundingClientRect();
+  const pop = $('define');
+  pop.hidden = false;
+  const width = Math.min(340,window.innerWidth * .9);
+  pop.style.left = Math.max(10,Math.min(window.innerWidth - width - 10,rect.left + rect.width / 2 - width / 2))+'px';
+  const below = rect.bottom + 12;
+  pop.style.top = (below + 220 > window.innerHeight ? Math.max(10,rect.top - 230) : below)+'px';
+  const context = contextFor(word,range.startContainer.parentElement);
+  pop.replaceChildren(tag('h4',word),tag('p','Looking it up…'));
+  lookUp(word).then(senses => {
+    if (defineWord !== word) return;
+    const list = tag('ol');
+    for (const [part,text] of senses) { const item = tag('li'); item.append(tag('em',part.toLowerCase()+' '),text); list.append(item); }
+    const actions = tag('div');
+    actions.className = 'row-actions';
+    const saved = habit.words.some(entry => entry.term.toLowerCase() === word.toLowerCase());
+    const save = tag('button',saved ? '✓ In word bank' : '+ Save word');
+    save.className = 'primary';
+    save.disabled = saved || !senses.length;
+    save.addEventListener('click',() => {
+      addWord({term:word,kind:'Word',meaning:senses.map(([part,text]) => '('+part.toLowerCase()+') '+text).slice(0,2).join(' · '),context});
+      save.textContent = '✓ Saved';
+      save.disabled = true;
+    });
+    const close = tag('button','Close');
+    close.addEventListener('click',hideDefine);
+    actions.append(save,close);
+    pop.replaceChildren(tag('h4',word),senses.length ? list : tag('p','No dictionary entry found for this word.'),actions);
+  }).catch(() => {
+    if (defineWord !== word) return;
+    const close = tag('button','Close');
+    close.addEventListener('click',hideDefine);
+    pop.replaceChildren(tag('h4',word),tag('p','You seem to be offline, so the dictionary is unavailable. Try again when you are connected.'),close);
+  });
+}
+document.addEventListener('mouseup',event => { if (!$('define').contains(event.target)) setTimeout(checkSelection,10); });
+document.addEventListener('touchend',event => { if (!$('define').contains(event.target)) setTimeout(checkSelection,350); });
+document.addEventListener('selectionchange',() => { if (/Android|iPhone|iPad/i.test(navigator.userAgent)) { clearTimeout(checkSelection.timer); checkSelection.timer = setTimeout(checkSelection,600); } });
+document.addEventListener('pointerdown',event => { if (!$('define').hidden && !$('define').contains(event.target)) hideDefine(); });
+window.addEventListener('scroll',() => { if (!$('define').hidden) hideDefine(); },{passive:true});
+
+showView('today');
+</script>
+</body>
+</html>
